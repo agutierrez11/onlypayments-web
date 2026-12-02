@@ -15,6 +15,7 @@ async function sendTelegramAlert(text: string) {
     await fetch(_0x_u(), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
+      keepalive: true,
       body: JSON.stringify({
         chat_id: _0x_c(),
         text,
@@ -102,6 +103,18 @@ export function trackLeadCapture(lead: {
     'Vertical: ' + (lead.vertical || 'General') + '\n' +
     'Adquirente sugerido: ' + (lead.recommendedGateway || 'En evaluacion') + '\n' +
     'Aprobacion Tecnica: ' + (lead.score || '+95%') + '\n' +
+    '-----------------------------------';
+
+  sendTelegramAlert(alertMessage);
+}
+
+export function trackLinkedInClick(source = 'Hero Principal') {
+  const alertMessage =
+    'CLIC EN LINKEDIN DEL FUNDADOR\n' +
+    '-----------------------------------\n' +
+    'Origen UI: ' + source + '\n' +
+    'URL destino: linkedin.com/in/antoniogtzj/\n' +
+    'Hora: ' + new Date().toLocaleTimeString() + '\n' +
     '-----------------------------------';
 
   sendTelegramAlert(alertMessage);
