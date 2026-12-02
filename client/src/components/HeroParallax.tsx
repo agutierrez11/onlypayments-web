@@ -11,8 +11,6 @@ export function HeroParallax({
 }: {
   onExplore: () => void;
   onApis?: () => void;
-  onRemittances?: () => void;
-  onCommunity?: () => void;
 }) {
   const containerRef = useRef<HTMLDivElement>(null);
   
@@ -37,7 +35,7 @@ export function HeroParallax({
   return (
     <section 
       ref={containerRef} 
-      className="relative z-10 overflow-hidden pt-20 pb-24 flex flex-col items-center justify-start bg-[#F3F3F4] text-[#000000] border-b border-[#E5E6EA]"
+      className="relative z-10 overflow-hidden pt-12 pb-16 sm:pt-20 sm:pb-24 flex flex-col items-center justify-start bg-[#F3F3F4] text-[#000000] border-b border-[#E5E6EA]"
     >
       {/* Subtle Pattern */}
       <div className="absolute inset-0 -z-10 overflow-hidden pointer-events-none opacity-40">
@@ -127,7 +125,7 @@ export function HeroParallax({
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.2, delay: 0.2 }}
-          className="pt-10 flex flex-col items-center justify-center"
+          className="pt-6 sm:pt-10 flex flex-col items-center justify-center"
         >
           <HolographicCard3D 
             cardTitle="OnlyPayments Multi-Rail"

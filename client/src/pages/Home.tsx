@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo, useRef } from "react";
+import React, { useState, useEffect, useMemo, useRef, lazy } from "react";
 import { useAuth } from "@/_core/hooks/useAuth";
 import { startLogin } from "@/const";
 import { Button } from "@/components/ui/button";
@@ -48,12 +48,19 @@ import { HeroParallax } from "@/components/HeroParallax";
 import { EcosystemDirectory } from "@/components/EcosystemDirectory";
 import { EcosystemFlows } from "@/components/EcosystemFlows";
 import { AssessmentQuiz } from "@/components/AssessmentQuiz";
-import FintechGlobe from "@/components/FintechGlobe";
-import LatamFintechGISRadar from "@/components/LatamFintechGISRadar";
-import EditorialParallaxShowcase from "@/components/EditorialParallaxShowcase";
-import { FinancialTelemetryDashboard } from "@/components/FinancialTelemetryDashboard";
-import { B2BGraphNetwork } from "@/components/B2BGraphNetwork";
+import { LazySection } from "@/components/LazySection";
 import { SEO } from "@/components/SEO";
+import { trackEngagement } from "@/lib/telemetry";
+
+const FintechGlobe = lazy(() => import("@/components/FintechGlobe"));
+const LatamFintechGISRadar = lazy(() => import("@/components/LatamFintechGISRadar"));
+const EditorialParallaxShowcase = lazy(() => import("@/components/EditorialParallaxShowcase"));
+const FinancialTelemetryDashboard = lazy(() =>
+  import("@/components/FinancialTelemetryDashboard").then((m) => ({ default: m.FinancialTelemetryDashboard }))
+);
+const B2BGraphNetwork = lazy(() =>
+  import("@/components/B2BGraphNetwork").then((m) => ({ default: m.B2BGraphNetwork }))
+);
 
 export default function Home() {
   const { user } = useAuth();
@@ -64,6 +71,12 @@ export default function Home() {
   const [darkMode, setDarkMode] = useState<boolean>(false);
   const [selectedCountryKey, setSelectedCountryKey] = useState<string>("MX");
   const [accessModalOpen, setAccessModalOpen] = useState<boolean>(false);
+
+  const openAccessModal = (origin: string) => {
+    setMobileMenuOpen(false);
+    setAccessModalOpen(true);
+    trackEngagement(origin);
+  };
 
   const scrollToSection = (id: string) => {
     setMobileMenuOpen(false);
@@ -100,6 +113,8 @@ export default function Home() {
         setTimeout(() => scrollToSection('matcher-section'), 150);
       } else if (hash === 'biblioteca') {
         setTimeout(() => scrollToSection('biblioteca'), 150);
+      } else if (hash === 'explorador') {
+        setTimeout(() => scrollToSection('explorador'), 150);
       }
     };
 
@@ -407,7 +422,7 @@ export default function Home() {
                   Mi Dashboard
                 </Button>
               ) : (
-                <Button size="sm" onClick={() => setAccessModalOpen(true)} className="hidden sm:inline-flex bg-[#0000EE] text-white hover:bg-[#0000BE] font-bold rounded-[12px] px-4 cursor-pointer">
+                <Button size="sm" onClick={() => openAccessModal('Botón Solicitar Acceso (Header)')} className="hidden sm:inline-flex bg-[#0000EE] text-white hover:bg-[#0000BE] font-bold rounded-[12px] px-4 cursor-pointer">
                   Solicitar Acceso
                 </Button>
               )}
@@ -483,7 +498,7 @@ export default function Home() {
               <span className="text-xs text-white font-mono">→</span>
             </button>
             <button 
-              onClick={() => { setMobileMenuOpen(false); setAccessModalOpen(true); }} 
+              onClick={() => openAccessModal('Botón Solicitar Acceso (Móvil)')} 
               className="w-full text-left px-3 py-2 text-sm font-bold text-[#0000EE] border border-[#0000EE]/30 rounded-[8px] flex items-center justify-between"
             >
               <span>Solicitar Acceso Corporativo</span>
@@ -498,19 +513,17 @@ export default function Home() {
           document.getElementById('matcher-section')?.scrollIntoView({ behavior: 'smooth' })
         }}
         onApis={() => navigate('/latam-dashboard')}
-        onRemittances={() => navigate('/remesas')}
-        onCommunity={() => {
-          document.getElementById('comunidad')?.scrollIntoView({ behavior: 'smooth' })
-        }}
       />
 
       {/* SECCIÓN PROMINENTE 1: TELEMETRÍA Y SIMULADOR MULTIEJE DE COSTOS (Skill: livecharts2-data-viz) */}
       <section id="telemetria-section" className="relative z-10 py-16 bg-[#F8FAFC] border-t border-[#E5E6EA] scroll-mt-20">
-        <FinancialTelemetryDashboard />
+        <LazySection minHeight="420px" label="Cargando Simulador de Telemetría...">
+          <FinancialTelemetryDashboard />
+        </LazySection>
       </section>
 
       {/* GLOBO & GRAFO INTERACTIVO FINTECH */}
-      <section className="relative z-10 py-12 border-t border-border bg-background/80 backdrop-blur-md">
+      <section id="explorador" className="relative z-10 py-12 border-t border-border bg-background/80 backdrop-blur-md scroll-mt-20">
         <div className="container">
           <div className="max-w-3xl mx-auto text-center mb-10 space-y-4">
             <h2 className="text-3xl sm:text-4xl font-bold tracking-tight bg-gradient-to-br from-foreground to-foreground/70 bg-clip-text">Cobertura Global Fintech & Grafo de Rieles</h2>
@@ -520,21 +533,29 @@ export default function Home() {
           </div>
           
           <div className="w-full h-[640px] rounded-2xl overflow-hidden border border-white/10 shadow-2xl shadow-primary/5">
-            <FintechGlobe />
+            <LazySection minHeight="640px" label="Cargando Globo Fintech 3D..." dark>
+              <FintechGlobe />
+            </LazySection>
           </div>
         </div>
       </section>
 
       {/* SECCIÓN PROMINENTE 2: GRAFO B2B DE ALIANZAS E INTERCONEXIONES (Skill: osintgraph-neo4j-mining & mapcn-gis-specialist) */}
       <section id="grafo-b2b-section" className="relative z-10 py-16 bg-[#030712] border-t border-slate-800 text-white scroll-mt-20">
-        <B2BGraphNetwork />
+        <LazySection minHeight="480px" label="Cargando Grafo de Alianzas B2B..." dark>
+          <B2BGraphNetwork />
+        </LazySection>
       </section>
       
       {/* RADAR GIS VECTORIAL ESTATAL (32 ESTADOS MÉXICO + 20 PAÍSES LATAM) */}
-      <LatamFintechGISRadar />
+      <LazySection minHeight="520px" label="Cargando Radar GIS Estatal LATAM...">
+        <LatamFintechGISRadar />
+      </LazySection>
 
       {/* SHOWCASE EDITORIAL PARALLAX (DOGSTUDIO / HIGH-VOLTAGE VIBE) */}
-      <EditorialParallaxShowcase />
+      <LazySection minHeight="360px" label="Cargando Showcase Editorial...">
+        <EditorialParallaxShowcase />
+      </LazySection>
 
       {/* BIBLIOTECA DE EXPERTOS — VIBRANT LIGHT */}
       <section id="biblioteca" className="relative z-10 py-20 border-t border-[#E5E6EA] bg-[#F3F3F4] text-[#000000]">

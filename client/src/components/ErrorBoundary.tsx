@@ -1,4 +1,5 @@
 import { cn } from "@/lib/utils";
+import { trackCrash } from "@/lib/telemetry";
 import { AlertTriangle, RotateCcw } from "lucide-react";
 import { Component, ReactNode } from "react";
 
@@ -22,9 +23,7 @@ class ErrorBoundary extends Component<Props, State> {
   }
 
   componentDidCatch(error: Error, errorInfo: React.ErrorInfo) {
-    import("@/lib/telemetry").then(({ trackCrash }) => {
-      trackCrash(error, errorInfo.componentStack || undefined);
-    });
+    trackCrash(error, errorInfo.componentStack || undefined);
   }
 
   render() {
