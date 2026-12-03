@@ -247,8 +247,10 @@ export function trackLinkedInClick(source = 'Hero Principal') {
 
 export function trackCrash(error: Error | string, errorInfo?: string) {
   if (isAutomatedClient()) return;
-  const errorMsg = typeof error === 'string' ? error : error.message;
-  const stack = typeof error === 'object' && error.stack ? error.stack.slice(0, 700) : 'Sin stack';
+  const errorMsg = (typeof error === 'string' ? error : error?.message || '').trim();
+  // Ignorar errores opacos de scripts de terceros cross-origin (ej. Clarity bloqueado en incognito)
+  if (!errorMsg || errorMsg === 'Script error.') return;
+  const stack = typeof error === 'object' && error?.stack ? error.stack.slice(0, 700) : 'Sin stack';
   const path = typeof window !== 'undefined' ? window.location.pathname + window.location.hash : '/';
 
   const alertMessage =
@@ -265,8 +267,10 @@ export function trackCrash(error: Error | string, errorInfo?: string) {
 
 if (typeof window !== 'undefined') {
   window.addEventListener('error', (event) => {
-    if (event.filename && event.filename.includes('chrome-extension://')) return;
-    trackCrash(event.error || event.message, 'Archivo: ' + event.filename + ':' + event.lineno);
+    const file = event.filename || '';
+    if (!file || event.lineno === 0 || event.message === 'Script error.') return;
+    if (file.includes('chrome-extension://') || !file.startsWith(window.location.origin)) return;
+    trackCrash(event.error || event.message, 'Archivo: ' + file + ':' + event.lineno);
   });
 
   window.addEventListener('unhandledrejection', (event) => {
