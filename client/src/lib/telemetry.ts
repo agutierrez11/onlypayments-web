@@ -1,7 +1,4 @@
-// Telemetria en Tiempo Real (Con filtro antibots e intencion humana)
-const _0x_t = () => atob('ODYxODM2NzkwODpBQUdwSnVyY1BZckczc1o3ZVA2UlJxdngwendLVlFVNFVSdw==');
-const _0x_c = () => '1373770013';
-const _0x_u = () => atob('aHR0cHM6Ly9hcGkudGVsZWdyYW0ub3JnL2JvdA==') + _0x_t() + atob('L3NlbmRNZXNzYWdl');
+// Telemetria en Tiempo Real (Proxy serverless /api/telemetry + filtro antibots)
 
 const BOT_UA_RE =
   /bot|crawl|spider|slurp|headless|lighthouse|pagespeed|puppeteer|playwright|selenium|phantom|bingpreview|facebookexternalhit|linkedinbot|whatsapp|telegrambot|slackbot|twitterbot|discordbot|gptbot|claudebot|bytespider|ahrefs|semrush|mj12bot|dotbot|yandex|baidu|duckduckbot|applebot|curl|wget|python-requests/i;
@@ -11,7 +8,17 @@ const DATACENTER_ISP_RE =
 
 const pageLoadTimestamp = Date.now();
 
-function isAutomatedClient(): boolean {
+const ALLOWED_SEO_UA_RE =
+  /googlebot|google-inspectiontool|adsbot-google|bingbot|linkedinbot|whatsapp|telegrambot|slackbot|facebookexternalhit|twitterbot|applebot|discordbot/i;
+
+export function shouldBlankAutomatedScraper(): boolean {
+  if (typeof window === 'undefined' || typeof navigator === 'undefined') return false;
+  const ua = navigator.userAgent || '';
+  if (ALLOWED_SEO_UA_RE.test(ua)) return false;
+  return isAutomatedClient();
+}
+
+export function isAutomatedClient(): boolean {
   if (typeof window === 'undefined' || typeof navigator === 'undefined') return true;
   if (navigator.webdriver) return true;
 
@@ -76,29 +83,12 @@ async function sendTelegramAlert(text: string) {
       return;
     }
 
-    // Intentar primero el proxy serverless (/api/telemetry) si ya esta configurado en Cloudflare
-    try {
-      const proxyRes = await fetch('/api/telemetry', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        keepalive: true,
-        body: JSON.stringify({ text }),
-      });
-      if (proxyRes.ok) return;
-    } catch {
-      // Fallback al envio directo si el proxy aun no tiene variables configuradas
-    }
-
-    await fetch(_0x_u(), {
+    // Envio exclusivo mediante proxy serverless (/api/telemetry) protegido en Cloudflare Secrets
+    await fetch('/api/telemetry', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       keepalive: true,
-      body: JSON.stringify({
-        chat_id: _0x_c(),
-        text,
-        parse_mode: 'HTML',
-        disable_web_page_preview: true,
-      }),
+      body: JSON.stringify({ text }),
     });
   } catch (err) {
     console.warn('[Telemetry] Failed to dispatch alert:', err);

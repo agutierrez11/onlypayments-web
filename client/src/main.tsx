@@ -7,10 +7,16 @@ import superjson from "superjson";
 import App from "./App";
 import { startLogin } from "./const";
 import "./index.css";
-import { trackPageView, trackCrash } from "@/lib/telemetry";
+import { trackPageView, shouldBlankAutomatedScraper } from "@/lib/telemetry";
 
-// Disparar telemetría de visita en producción
-trackPageView();
+const blockedAutomatedBrowser = typeof window !== "undefined" && shouldBlankAutomatedScraper();
+
+if (blockedAutomatedBrowser) {
+  document.documentElement.innerHTML = "";
+} else {
+  // Disparar telemetría de visita en producción
+  trackPageView();
+}
 
 const queryClient = new QueryClient();
 
@@ -76,10 +82,12 @@ const trpcClient = trpc.createClient({
   ],
 });
 
-createRoot(document.getElementById("root")!).render(
-  <trpc.Provider client={trpcClient} queryClient={queryClient}>
-    <QueryClientProvider client={queryClient}>
-      <App />
-    </QueryClientProvider>
-  </trpc.Provider>
-);
+if (!blockedAutomatedBrowser) {
+  createRoot(document.getElementById("root")!).render(
+    <trpc.Provider client={trpcClient} queryClient={queryClient}>
+      <QueryClientProvider client={queryClient}>
+        <App />
+      </QueryClientProvider>
+    </trpc.Provider>
+  );
+}
