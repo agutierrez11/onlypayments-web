@@ -194,8 +194,16 @@ export function EcosystemFlows() {
                     </tr>
                     <tr className="hover:bg-slate-50 transition-colors">
                       <td className="py-3 font-extrabold text-slate-900 align-top">Licencia</td>
-                      <td className="py-3 text-slate-700 pr-2 break-words align-top"><Badge variant="outline" className="bg-slate-100 border-slate-300 text-slate-800 font-bold text-[10px]">{adquirenteData.requiere}</Badge></td>
-                      <td className="py-3 text-slate-700 break-words align-top"><Badge variant="outline" className="bg-slate-100 border-slate-300 text-slate-800 font-bold text-[10px]">{agregadorData.requiere}</Badge></td>
+                      <td className="py-3 text-slate-700 pr-3 break-words align-top">
+                        <Badge variant="outline" className="bg-slate-100 border-slate-300 text-slate-800 font-bold text-[10px] whitespace-normal text-left leading-snug h-auto py-1 px-2 max-w-full inline-block">
+                          {adquirenteData.requiere}
+                        </Badge>
+                      </td>
+                      <td className="py-3 text-slate-700 break-words align-top">
+                        <Badge variant="outline" className="bg-slate-100 border-slate-300 text-slate-800 font-bold text-[10px] whitespace-normal text-left leading-snug h-auto py-1 px-2 max-w-full inline-block">
+                          {agregadorData.requiere}
+                        </Badge>
+                      </td>
                     </tr>
                     <tr className="hover:bg-slate-50 transition-colors">
                       <td className="py-3 font-extrabold text-slate-900 align-top">Tasa Típica</td>
@@ -241,35 +249,46 @@ export function EcosystemFlows() {
               </div>
 
               {activeCountry === "mexico" && countryData.cuota_intercambio_propuesta_2026 ? (
-                <div className="p-5 rounded-2xl bg-purple-50/50 border border-purple-200 space-y-6">
-                  <div className="flex justify-between items-center">
+                <div className="p-5 rounded-2xl bg-purple-50/50 border border-purple-200 space-y-5">
+                  <div className="flex flex-wrap justify-between items-center gap-2">
                     <h4 className="text-xs font-black text-slate-900 flex items-center gap-2 font-mono">
-                      <TrendingDown className="w-4 h-4 text-purple-600" /> 
-                      Reducción Cuota de Intercambio (CI)
+                      <TrendingDown className="w-4 h-4 text-purple-600 shrink-0" /> 
+                      Topes Cuota de Intercambio (CI)
                     </h4>
-                    <span className="text-[10px] font-bold px-2 py-0.5 bg-purple-200 text-purple-900 rounded font-mono">Topes 2026</span>
+                    <span className="text-[10px] font-bold px-2 py-0.5 bg-purple-200 text-purple-900 rounded font-mono">
+                      DOF · 2 Dic 2026
+                    </span>
                   </div>
                   
                   <div className="space-y-4">
                     <div>
-                      <div className="flex justify-between text-xs mb-1.5 font-mono">
-                        <span className="text-slate-600 font-bold">Agregadores</span>
-                        <span className="font-black text-slate-900">{countryData.cuota_intercambio_propuesta_2026.credito.agregadores.split('(')[0]}</span>
+                      <div className="flex justify-between gap-2 text-xs mb-1.5 font-mono">
+                        <span className="text-slate-600 font-bold">Crédito (Tope máx. / Prom.)</span>
+                        <span className="font-black text-slate-900 text-right">
+                          {countryData.cuota_intercambio_propuesta_2026.credito.tope_operacion || "1.30% máx."} · {countryData.cuota_intercambio_propuesta_2026.credito.tope_promedio_anual || "1.00% prom."}
+                        </span>
                       </div>
                       <div className="h-3 bg-purple-100 rounded-full overflow-hidden flex border border-purple-200">
-                        <motion.div initial={{ width: 0 }} animate={{ width: "100%" }} transition={{ duration: 1.2, ease: "easeOut" }} className="bg-gradient-to-r from-purple-600 to-indigo-600 w-full" />
+                        <motion.div initial={{ width: 0 }} animate={{ width: "68%" }} transition={{ duration: 1.2, ease: "easeOut" }} className="bg-gradient-to-r from-purple-600 to-indigo-600 w-full" />
                       </div>
                     </div>
 
                     <div>
-                      <div className="flex justify-between text-xs mb-1.5 font-mono">
-                        <span className="text-slate-600 font-bold">Retail / Grandes Comercios</span>
-                        <span className="font-black text-slate-900">{countryData.cuota_intercambio_propuesta_2026.credito.retail}</span>
+                      <div className="flex justify-between gap-2 text-xs mb-1.5 font-mono">
+                        <span className="text-slate-600 font-bold">Débito (Prom. anual / Tope tx)</span>
+                        <span className="font-black text-slate-900 text-right">
+                          {countryData.cuota_intercambio_propuesta_2026.debito.general}
+                        </span>
                       </div>
                       <div className="h-3 bg-purple-100 rounded-full overflow-hidden flex border border-purple-200">
-                        <motion.div initial={{ width: 0 }} animate={{ width: "85%" }} transition={{ duration: 1.2, delay: 0.2, ease: "easeOut" }} className="bg-gradient-to-r from-pink-500 to-rose-500 w-full" />
+                        <motion.div initial={{ width: 0 }} animate={{ width: "30%" }} transition={{ duration: 1.2, delay: 0.2, ease: "easeOut" }} className="bg-gradient-to-r from-pink-500 to-rose-500 w-full" />
                       </div>
                     </div>
+                  </div>
+
+                  <div className="pt-2 border-t border-purple-200/70 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-purple-950">
+                    <span>Calendario: <strong>{countryData.cuota_intercambio_propuesta_2026.calendario || "jul 2027 – jun 2030"}</strong></span>
+                    <span className="px-2 py-0.5 rounded bg-white border border-purple-200 font-bold text-purple-800">Depósito mismo día</span>
                   </div>
                 </div>
               ) : (
@@ -284,7 +303,10 @@ export function EcosystemFlows() {
 
             <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 mt-6">
               <p className="text-[11px] text-slate-600 font-medium leading-relaxed">
-                💡 <strong className="text-slate-900 font-bold">Tip B2B:</strong> La reducción de la CI le da margen a tu comercio para solicitar renegociación de comisiones de adquirencia directa.
+                💡 <strong className="text-slate-900 font-bold">Tip B2B ({activeCountry === "mexico" ? "Regla DOF Dic 2026" : "Adquirencia"}):</strong>{" "}
+                {activeCountry === "mexico"
+                  ? "Adquirentes y agregadores deben liquidar ventas el mismo día natural y quedan prohibidos los plazos forzosos, exclusividades y penalizaciones por mínimos."
+                  : "La compresión regulatoria de cuotas de intercambio te da margen para renegociar tu MDR con adquirentes directos."}
               </p>
             </div>
           </Card>

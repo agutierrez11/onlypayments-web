@@ -1,7 +1,7 @@
 {
   "meta": {
     "titulo": "LATAM Fintech Hub — Ecosistema Completo 2026 (20 Países)",
-    "fecha_actualizacion": "2026-07-20",
+    "fecha_actualizacion": "2026-12-02",
     "fuentes": [
       "Finnovista",
       "BID",
@@ -28,7 +28,7 @@
       "Bloomberg Línea"
     ],
     "paises_mapeados": 20,
-    "version": "3.0"
+    "version": "4.0"
   },
   "ecosistema_pagos_4_partes": {
     "descripcion": "El ecosistema de pagos con tarjeta involucra 4 actores principales: Tarjetahabiente, Comercio, Adquirente/Aggregador, y Emisor. Cada uno cobra comisiones en la cadena.",
@@ -61,17 +61,23 @@
     "tasas_por_pais": {
       "mexico": {
         "cuota_intercambio_propuesta_2026": {
+          "resolucion_dof": "DOF 2 de diciembre de 2026 (Banxico + CNBV)",
+          "calendario": "julio 2027 – junio 2030",
           "credito": {
-            "agregadores": "1.76% → 1.15% (propuesta Banxico 2025)",
-            "retail": "1.53% → 1.15%",
-            "restaurantes": "1.76% → 1.15%",
-            "supermercados": "1.53% → 1.10%",
+            "tope_operacion": "1.30% máx. por operación",
+            "tope_promedio_anual": "1.00% máx. promedio anual",
+            "agregadores": "1.76% → 1.00% prom. / 1.30% máx.",
+            "retail": "1.53% → 1.00% prom. / 1.30% máx.",
+            "restaurantes": "1.76% → 1.00% prom. / 1.30% máx.",
+            "supermercados": "1.53% → 1.00% prom.",
             "gasolineras": "1.00% → 0.45%",
             "educacion": "0.00% → 0.75%",
             "beneficencia": "0.00%"
           },
           "debito": {
-            "general": "0.75% - 1.15%"
+            "general": "0.30% prom. anual / máx. $10.80 MXN por tx",
+            "tope_promedio_anual": "0.30% máx. promedio anual",
+            "tope_operacion": "$10.80 MXN máx. por operación"
           }
         },
         "tasas_descuento_agregadores_2026": {
@@ -95,11 +101,11 @@
           "clip": "3.59%"
         },
         "pymes_sin_tarjeta": "3.2 millones",
-        "observacion": "Agregadores en MX: 2.64% - 3.59%. El usuario confirma 3.2% máximo 3.6%"
+        "observacion": "MDR Agregadores en MX: 2.64% - 3.59%. Regla DOF Dic 2026: depósito obligatorio el mismo día natural y prohibición de plazos forzosos, exclusividades y penalizaciones por mínimos."
       },
       "brasil": {
         "pix": {
-          "costo_comercio": "Gratuito PF; comisiones variables PJ",
+          "costo_comercio": "Gratuito PF; comisiones variables PJ; Pix Automático T+0 recurrente",
           "volumen_2024": "102B llamadas API",
           "consentimientos_activos": "128+ millones"
         },
@@ -107,10 +113,11 @@
           "credito": "2.5% - 4.5%",
           "debito": "1.5% - 2.5%"
         },
-        "observacion": "Ecosistema más maduro de LATAM"
+        "observacion": "Ecosistema más maduro de LATAM; Pix Automático operativo (T+0) y prevención antifraude MED 2.0"
       },
       "colombia": {
         "sistemas_pago": [
+          "Bre-B (BanRep)",
           "Botón PSE",
           "Transfiya",
           "Redeban Entre-Cuentas"
@@ -119,14 +126,15 @@
           "credito": "2.8% - 4.0%",
           "debito": "1.5% - 2.5%"
         },
-        "open_finance": "Obligatorio desde abril 2026 (Decreto 0368)"
+        "open_finance": "Obligatorio desde abril 2026 (Decreto 0368)",
+        "observacion": "Bre-B consolidado tras su primer año operativo con decenas de millones de llaves activas e interoperabilidad inmediata."
       },
       "chile": {
         "tasas_tarjeta": {
           "credito": "2.5% - 3.5%",
           "debito": "1.2% - 2.0%"
         },
-        "open_finance": "Ley Fintech 21.521 (2023), vigencia junio 2026"
+        "open_finance": "Ley Fintech 21.521 + CMF NCG N° 569 (Anexo Técnico N° 3): vigencia obligatoria SFA julio 2027"
       },
       "argentina": {
         "tasas_tarjeta": {
@@ -269,7 +277,7 @@
           "Dlocal"
         ],
         "tasa_tipica": "2.6% - 3.6% (México), 2.5% - 4.0% (regional)",
-        "requiere": "Generalmente no requiere licencia bancaria",
+        "requiere": "Registro ante CNBV y cuentas segregadas (sin licencia bancaria plena)",
         "relacion_comercio": "Indirecta"
       }
     }
@@ -461,7 +469,7 @@
     "mexico": {
       "ley": "Ley Fintech 2018",
       "regulador": "CNBV + Banxico",
-      "open_finance": "🔄 Ley 2018, técnica pendiente. 800+ fintechs.",
+      "open_finance": "🔄 Ley 2018 (técnica pendiente) + Regla DOF Dic 2026 (Medios de Disposición). 800+ fintechs.",
       "sandbox": "Modelos Novedosos (6 aprobados, crítica: transición difícil)",
       "crypto": "No regulado específicamente",
       "pagos_instantaneos": "CoDi / DiMo"
@@ -472,7 +480,7 @@
       "open_finance": "✅ Más maduro del mundo. 128M+ consentimientos. 200+ instituciones.",
       "sandbox": "3 sandboxes (bancario, capitales, seguros)",
       "crypto": "✅ Regulado (VASPs, Res. 519-521). Feb 2026: activos digitales en secreto bancario",
-      "pagos_instantaneos": "Pix (102B API calls 2024)",
+      "pagos_instantaneos": "Pix + Pix Automático (T+0 recurrente) y MED 2.0",
       "milestones_2026": [
         "Portabilidad de crédito (feb)",
         "Portabilidad nómina (nov)"
@@ -489,7 +497,7 @@
     "chile": {
       "ley": "Ley Fintech 21.521 (2023)",
       "regulador": "CMF",
-      "open_finance": "🔄 Vigencia: 3 junio 2026. Extensión posible 36 meses.",
+      "open_finance": "🔄 NCG N° 569 CMF (Anexo Técnico N° 3): vigencia obligatoria SFA fijada para julio 2027.",
       "sandbox": "Marco en Ley Fintech",
       "crypto": "En desarrollo",
       "pagos_instantaneos": "Sin equivalente Pix consolidado"
