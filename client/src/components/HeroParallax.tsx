@@ -65,7 +65,7 @@ export function HeroParallax({
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.12, delay: 0.05 }}
-          className="text-4xl sm:text-6xl lg:text-[75px] font-black tracking-tight leading-[1.05] text-[#000000]"
+          className="text-4xl sm:text-6xl lg:text-[72px] font-black tracking-[-0.03em] leading-[1.04] text-[#000000]"
         >
           El Ecosistema <br />
           <span className="text-[#0000EE]">
@@ -77,7 +77,7 @@ export function HeroParallax({
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.12, delay: 0.1 }}
-          className="text-lg sm:text-[24px] text-[#8B8F9A] max-w-2xl mx-auto font-normal leading-[1.15]"
+          className="text-base sm:text-xl text-[#4B5563] max-w-2xl mx-auto font-normal leading-[1.4]"
         >
           Orquesta tu infraestructura técnica. Analiza stacks reales. Simula márgenes.
           El framework B2B definitivo para dominar los rieles y pasarelas en LATAM.
@@ -88,35 +88,40 @@ export function HeroParallax({
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.12, delay: 0.15 }}
-          className="flex flex-col sm:flex-row gap-3.5 justify-center pt-3"
+          className="flex flex-col items-center gap-3.5 pt-3"
         >
-          <button 
-            onClick={onExplore}
-            className="inline-flex items-center justify-center gap-2.5 bg-[#0000EE] hover:bg-[#0000BE] text-white transition-all duration-[0.12s] rounded-[12px] h-12 px-8 text-sm font-bold cursor-pointer"
-          >
-            <span>Construir mi Stack</span>
-            <ArrowRight className="w-4 h-4 text-white" />
-          </button>
-          
-          <button 
-            onClick={onApis}
-            className="inline-flex items-center justify-center gap-2.5 bg-[#FFFFFF] hover:bg-[#E5E6EA] border border-[#E5E6EA] text-[#000000] transition-all duration-[0.12s] rounded-[12px] h-12 px-8 text-sm font-bold cursor-pointer"
-          >
-            <span>Ver Radar y APIs</span>
-            <Network className="w-4 h-4 text-[#0000EE]" />
-          </button>
+          <div className="flex flex-col sm:flex-row gap-3 justify-center w-full sm:w-auto">
+            <button 
+              onClick={onExplore}
+              className="inline-flex items-center justify-center gap-2.5 bg-[#0000EE] hover:bg-[#0000BE] text-white transition-all duration-[0.12s] rounded-[12px] h-12 px-8 text-sm font-bold cursor-pointer shadow-xs"
+            >
+              <span>Construir mi Stack</span>
+              <ArrowRight className="w-4 h-4 text-white" />
+            </button>
+            
+            <button 
+              onClick={onApis}
+              className="inline-flex items-center justify-center gap-2.5 bg-[#FFFFFF] hover:bg-[#E5E6EA] border border-[#D4D6DC] text-[#000000] transition-all duration-[0.12s] rounded-[12px] h-12 px-8 text-sm font-bold cursor-pointer"
+            >
+              <span>Ver Radar y APIs</span>
+              <Network className="w-4 h-4 text-[#0000EE]" />
+            </button>
+          </div>
 
           <a
             href="https://www.linkedin.com/in/antoniogtzj/"
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => trackLinkedInClick('Hero Principal')}
-            className="inline-flex items-center justify-center gap-2.5 bg-[#0A66C2] hover:bg-[#004182] text-white transition-all duration-[0.12s] rounded-[12px] h-12 px-7 text-sm font-bold cursor-pointer shadow-xs"
+            className="group inline-flex items-center justify-center gap-2.5 bg-[#FFFFFF] hover:bg-[#F0F7FF] border border-[#0A66C2]/30 hover:border-[#0A66C2] text-[#0F172A] transition-all duration-[0.15s] rounded-full py-2 px-4 text-xs font-semibold cursor-pointer shadow-xs"
           >
-            <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current text-white shrink-0" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
-            </svg>
-            <span>Antonio Gutiérrez · LinkedIn</span>
+            <span className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-[#0A66C2] text-white shrink-0">
+              <svg viewBox="0 0 24 24" className="w-3 h-3 fill-current" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+              </svg>
+            </span>
+            <span>Fundador: <strong className="font-bold text-[#000000]">Antonio Gutiérrez</strong></span>
+            <span className="text-[#0A66C2] font-bold group-hover:translate-x-0.5 transition-transform">Conectar en LinkedIn ↗</span>
           </a>
         </motion.div>
 
@@ -142,13 +147,13 @@ export function HeroParallax({
       </motion.div>
 
       {/* Structured Bento Grid — Flat White Cards on F3F3F4 */}
-      <div className="max-w-[1296px] mx-auto px-4 sm:px-6 mt-14 z-20 w-full">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+      <div className="max-w-[1296px] mx-auto px-4 sm:px-6 mt-12 sm:mt-14 z-20 w-full">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch">
           
           {/* Card 1: ID & Fraud Check */}
           <motion.div 
             style={{ y: yCardLeft }}
-            className="p-6 rounded-[12px] bg-[#FFFFFF] border border-[#E5E6EA] hover:border-[#0000EE] flex flex-col justify-between transition-all duration-[0.12s]"
+            className="h-full p-6 rounded-[12px] bg-[#FFFFFF] border border-[#E5E6EA] hover:border-[#0000EE] flex flex-col justify-between transition-all duration-[0.12s]"
           >
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-3">
@@ -156,7 +161,7 @@ export function HeroParallax({
                   <Fingerprint className="w-5 h-5 text-[#0000EE]" />
                 </div>
                 <div>
-                  <div className="text-[10px] font-mono text-[#8B8F9A] uppercase tracking-wider font-bold">Prevención Fraude</div>
+                  <div className="text-[10px] font-mono text-[#4B5563] uppercase tracking-wider font-bold">Prevención Fraude</div>
                   <div className="text-sm font-bold text-[#000000]">Liveness & KYC 24/7</div>
                 </div>
               </div>
@@ -167,7 +172,7 @@ export function HeroParallax({
             
             <div className="space-y-2 pt-3 border-t border-[#E5E6EA]">
               <div className="flex items-center justify-between text-xs font-mono">
-                <span className="text-[#8B8F9A]">Precisión Biométrica</span>
+                <span className="text-[#4B5563]">Precisión Biométrica</span>
                 <span className="text-[#000000] font-bold">99.85%</span>
               </div>
               <div className="h-1.5 w-full bg-[#E5E6EA] rounded-full overflow-hidden">
@@ -179,7 +184,7 @@ export function HeroParallax({
           {/* Card 2: The Vault / Tokenization */}
           <motion.div 
             style={{ y: yCardCenter }}
-            className="p-6 rounded-[12px] bg-[#FFFFFF] border border-[#E5E6EA] hover:border-[#0000EE] flex flex-col justify-between transition-all duration-[0.12s]"
+            className="h-full p-6 rounded-[12px] bg-[#FFFFFF] border border-[#E5E6EA] hover:border-[#0000EE] flex flex-col justify-between transition-all duration-[0.12s]"
           >
             <div className="flex items-center justify-between mb-3">
               <div className="flex items-center gap-3">
@@ -198,7 +203,7 @@ export function HeroParallax({
               <span className="text-emerald-700 font-bold text-[10px] bg-emerald-100 px-2 py-0.5 rounded-[2px]">VAULT OK</span>
             </div>
 
-            <div className="text-[11px] text-[#8B8F9A] flex items-center justify-between pt-1">
+            <div className="text-[11px] text-[#4B5563] flex items-center justify-between pt-1">
               <span>Cifrado AES-256</span>
               <span className="text-[#000000] font-mono">Token Único Global</span>
             </div>
@@ -207,7 +212,7 @@ export function HeroParallax({
           {/* Card 3: Smart Routing Switch */}
           <motion.div 
             style={{ y: yCardRight }}
-            className="p-6 rounded-[12px] bg-[#FFFFFF] border border-[#E5E6EA] hover:border-[#0000EE] flex flex-col justify-between transition-all duration-[0.12s]"
+            className="h-full p-6 rounded-[12px] bg-[#FFFFFF] border border-[#E5E6EA] hover:border-[#0000EE] flex flex-col justify-between transition-all duration-[0.12s]"
           >
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-3">
@@ -215,7 +220,7 @@ export function HeroParallax({
                   <Database className="w-5 h-5 text-[#0000EE]" />
                 </div>
                 <div>
-                  <div className="text-[10px] font-mono text-[#8B8F9A] uppercase tracking-wider font-bold">Orquestación</div>
+                  <div className="text-[10px] font-mono text-[#4B5563] uppercase tracking-wider font-bold">Orquestación</div>
                   <div className="text-sm font-bold text-[#000000]">Smart Routing A2A</div>
                 </div>
               </div>
@@ -228,7 +233,7 @@ export function HeroParallax({
                 <span className="text-emerald-700 font-bold">Latency: 38ms</span>
               </div>
               <div className="p-2 bg-[#F3F3F4] rounded-[6px] border border-[#E5E6EA] flex items-center justify-between text-[11px] font-mono opacity-60">
-                <span className="text-[#8B8F9A]">Fallback Adquirente B</span>
+                <span className="text-[#4B5563]">Fallback Adquirente B</span>
                 <span className="text-amber-700 font-bold">Standby</span>
               </div>
             </div>

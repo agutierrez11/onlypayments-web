@@ -240,7 +240,7 @@ export default function Home() {
   }, [expandedCommentsPostId]);
 
   useEffect(() => {
-    document.documentElement.classList.add("dark");
+    document.documentElement.classList.remove("dark");
   }, []);
 
   const selectedCountry = useMemo(() => {
@@ -384,45 +384,45 @@ export default function Home() {
             <span className="text-[10px] uppercase tracking-widest px-2 py-0.5 rounded-[2px] bg-[#E5E6EA] text-[#000000] font-bold font-mono">GLOBAL</span>
           </div>
 
-          <div className="flex items-center gap-4">
-            <div className="hidden md:flex items-center gap-5">
-              <button onClick={() => scrollToSection('telemetria-section')} className="text-sm font-extrabold text-[#0000EE] hover:text-[#0000BE] transition-colors duration-[0.12s] cursor-pointer flex items-center gap-1.5 bg-[#E5E6EA]/60 px-3 py-1 rounded-[8px] border border-[#E5E6EA]">
-                <Zap className="w-3.5 h-3.5 text-[#0000EE] fill-[#0000EE]" />
-                <span>Simulador & Telemetría</span>
-                <span className="text-[9px] font-mono font-bold px-1.5 py-0.2 rounded-[2px] bg-[#0000EE] text-white">LIVE</span>
+          <div className="flex items-center gap-3 xl:gap-4">
+            <div className="hidden lg:flex items-center gap-3.5 xl:gap-5 whitespace-nowrap">
+              <button onClick={() => scrollToSection('telemetria-section')} className="text-[13px] xl:text-sm font-extrabold text-[#0000EE] hover:text-[#0000BE] transition-colors duration-[0.12s] cursor-pointer flex items-center gap-1.5 bg-[#F3F3F4] px-2.5 py-1 rounded-[8px] border border-[#E5E6EA]">
+                <Zap className="w-3.5 h-3.5 text-[#0000EE] fill-[#0000EE] shrink-0" />
+                <span>Simulador</span>
+                <span className="text-[9px] font-mono font-bold px-1.5 py-0.5 rounded-[3px] bg-[#0000EE] text-white leading-none">LIVE</span>
               </button>
-              <button onClick={() => scrollToSection('explorador')} className="text-sm font-bold text-[#000000] hover:text-[#0000EE] transition-colors duration-[0.12s] cursor-pointer">
+              <button onClick={() => scrollToSection('explorador')} className="text-[13px] xl:text-sm font-bold text-[#000000] hover:text-[#0000EE] transition-colors duration-[0.12s] cursor-pointer">
                 Explorador
               </button>
-              <button onClick={() => scrollToSection('biblioteca')} className="text-sm font-bold text-[#000000] hover:text-[#0000EE] transition-colors duration-[0.12s] cursor-pointer">
-                Biblioteca de Expertos
+              <button onClick={() => scrollToSection('biblioteca')} className="text-[13px] xl:text-sm font-bold text-[#000000] hover:text-[#0000EE] transition-colors duration-[0.12s] cursor-pointer">
+                Expertos
               </button>
-              <button onClick={() => scrollToSection('comunidad')} className="text-sm font-bold text-[#000000] hover:text-[#0000EE] transition-colors duration-[0.12s] cursor-pointer">
+              <button onClick={() => scrollToSection('comunidad')} className="text-[13px] xl:text-sm font-bold text-[#000000] hover:text-[#0000EE] transition-colors duration-[0.12s] cursor-pointer">
                 Comunidad
               </button>
-              <button onClick={() => navigate('/remesas')} className="text-sm font-bold text-[#000000] hover:text-[#0000EE] transition-colors duration-[0.12s] cursor-pointer">
+              <button onClick={() => navigate('/remesas')} className="text-[13px] xl:text-sm font-bold text-[#000000] hover:text-[#0000EE] transition-colors duration-[0.12s] cursor-pointer">
                 Remesas
               </button>
-              <button onClick={() => navigate('/hardware-pos')} className="text-sm font-extrabold text-[#0000EE] hover:text-[#0000BE] transition-colors duration-[0.12s] cursor-pointer flex items-center gap-1.5">
-                <span>SmartPOS & Hardware</span>
-                <span className="text-[9px] font-mono font-bold px-1.5 py-0.2 rounded-[2px] bg-[#E5E6EA] text-[#0000EE]">NUEVO</span>
+              <button onClick={() => navigate('/hardware-pos')} className="text-[13px] xl:text-sm font-extrabold text-[#0000EE] hover:text-[#0000BE] transition-colors duration-[0.12s] cursor-pointer flex items-center gap-1.5">
+                <span>SmartPOS</span>
+                <span className="text-[9px] font-mono font-bold px-1.5 py-0.5 rounded-[3px] bg-[#E5E6EA] text-[#0000EE] leading-none">NUEVO</span>
               </button>
-              <button onClick={() => navigate('/latam-dashboard')} className="text-sm font-bold text-[#000000] hover:text-[#0000EE] transition-colors duration-[0.12s] cursor-pointer">
+              <button onClick={() => navigate('/latam-dashboard')} className="text-[13px] xl:text-sm font-bold text-[#000000] hover:text-[#0000EE] transition-colors duration-[0.12s] cursor-pointer">
                 Radar Latam
               </button>
-              <button onClick={() => navigate('/b2b-intros')} className="text-sm font-bold text-white bg-[#0000EE] hover:bg-[#0000BE] px-4 py-1.5 rounded-[12px] transition-all duration-[0.12s] flex items-center gap-1.5 cursor-pointer">
-                <Zap className="w-3.5 h-3.5 text-white fill-white" />
-                Intros B2B
+              <button onClick={() => navigate('/b2b-intros')} className="text-[13px] xl:text-sm font-bold text-white bg-[#0000EE] hover:bg-[#0000BE] px-3.5 py-1.5 rounded-[10px] transition-all duration-[0.12s] flex items-center gap-1.5 cursor-pointer">
+                <Zap className="w-3.5 h-3.5 text-white fill-white shrink-0" />
+                <span>Intros B2B</span>
               </button>
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 shrink-0">
               {user ? (
-                <Button variant="outline" size="sm" onClick={() => navigate("/dashboard")} className="hidden sm:inline-flex border-[#E5E6EA] text-[#000000] hover:bg-[#F3F3F4] rounded-[12px]">
+                <Button variant="outline" size="sm" onClick={() => navigate("/dashboard")} className="hidden sm:inline-flex border-[#E5E6EA] text-[#000000] hover:bg-[#F3F3F4] rounded-[10px]">
                   Mi Dashboard
                 </Button>
               ) : (
-                <Button size="sm" onClick={() => openAccessModal('Botón Solicitar Acceso (Header)')} className="hidden sm:inline-flex bg-[#0000EE] text-white hover:bg-[#0000BE] font-bold rounded-[12px] px-4 cursor-pointer">
+                <Button size="sm" onClick={() => openAccessModal('Botón Solicitar Acceso (Header)')} className="hidden sm:inline-flex bg-[#0000EE] text-white hover:bg-[#0000BE] font-bold rounded-[10px] px-4 cursor-pointer whitespace-nowrap">
                   Solicitar Acceso
                 </Button>
               )}
@@ -430,7 +430,7 @@ export default function Home() {
               {/* Botón de Menú Móvil */}
               <button 
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="md:hidden p-2 rounded-[8px] text-[#000000] hover:bg-[#F3F3F4] border border-[#E5E6EA]"
+                className="lg:hidden p-2 rounded-[8px] text-[#000000] hover:bg-[#F3F3F4] border border-[#E5E6EA]"
                 aria-label="Abrir menú"
               >
                 {mobileMenuOpen ? <X className="w-5 h-5 text-[#0000EE]" /> : <Menu className="w-5 h-5 text-[#0000EE]" />}
@@ -441,12 +441,23 @@ export default function Home() {
 
         {/* Menú Desplegable Móvil */}
         {mobileMenuOpen && (
-          <div className="md:hidden bg-[#FFFFFF] border-b border-[#E5E6EA] px-4 py-4 space-y-2 text-[#000000]">
+          <div className="lg:hidden bg-[#FFFFFF] border-b border-[#E5E6EA] px-4 py-4 space-y-2 text-[#000000]">
+            <button 
+              onClick={() => scrollToSection('telemetria-section')} 
+              className="w-full text-left px-3 py-2 text-sm font-extrabold text-[#0000EE] bg-[#F3F3F4] hover:bg-[#E5E6EA]/70 rounded-[8px] flex items-center justify-between"
+            >
+              <span className="flex items-center gap-2">
+                <Zap className="w-4 h-4 text-[#0000EE] fill-[#0000EE]" />
+                <span>Simulador & Telemetría</span>
+                <span className="text-[9px] font-mono px-1.5 py-0.5 rounded-[3px] bg-[#0000EE] text-white">LIVE</span>
+              </span>
+              <span className="text-xs text-[#0000EE] font-mono">→</span>
+            </button>
             <button 
               onClick={() => scrollToSection('explorador')} 
               className="w-full text-left px-3 py-2 text-sm font-medium text-[#000000] hover:bg-[#F3F3F4] rounded-[8px] flex items-center justify-between"
             >
-              <span>Explorador</span>
+              <span>Explorador Global</span>
               <span className="text-xs text-[#0000EE] font-mono">→</span>
             </button>
             <button 
@@ -523,16 +534,16 @@ export default function Home() {
       </section>
 
       {/* GLOBO & GRAFO INTERACTIVO FINTECH */}
-      <section id="explorador" className="relative z-10 py-12 border-t border-border bg-background/80 backdrop-blur-md scroll-mt-20">
+      <section id="explorador" className="relative z-10 py-14 border-t border-slate-800 bg-[#030712] text-white scroll-mt-20">
         <div className="container">
           <div className="max-w-3xl mx-auto text-center mb-10 space-y-4">
-            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight bg-gradient-to-br from-foreground to-foreground/70 bg-clip-text">Cobertura Global Fintech & Grafo de Rieles</h2>
-            <p className="text-muted-foreground font-light">
+            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white">Cobertura Global Fintech & Grafo de Rieles</h2>
+            <p className="text-slate-300 font-light">
               Explora de forma interactiva el posicionamiento 3D y la constelación de más de 2,680+ empresas y rieles A2A.
             </p>
           </div>
           
-          <div className="w-full h-[640px] rounded-2xl overflow-hidden border border-white/10 shadow-2xl shadow-primary/5">
+          <div className="w-full h-[640px] rounded-2xl overflow-hidden border border-slate-800 shadow-2xl shadow-blue-950/30">
             <LazySection minHeight="640px" label="Cargando Globo Fintech 3D..." dark>
               <FintechGlobe />
             </LazySection>
@@ -562,7 +573,7 @@ export default function Home() {
         <div className="max-w-[1296px] mx-auto px-4 sm:px-6">
           <div className="max-w-3xl mx-auto text-center mb-12 space-y-3">
             <h2 className="text-3xl sm:text-4xl font-black tracking-tight text-[#000000]">Biblioteca de Expertos</h2>
-            <p className="text-[#8B8F9A] font-normal text-sm sm:text-base leading-[1.15]">
+            <p className="text-[#4B5563] font-normal text-sm sm:text-base leading-[1.15]">
               Explora visualmente los modelos de adquirencia locales y utiliza nuestro diccionario interactivo de terminología de pagos.
             </p>
 
@@ -573,7 +584,7 @@ export default function Home() {
                 className={`px-5 py-2 rounded-[8px] text-xs font-mono font-bold tracking-wide transition-all duration-[0.12s] cursor-pointer ${
                   activeLibraryTab === 'ecosistema'
                     ? 'bg-[#0000EE] text-white shadow-xs'
-                    : 'text-[#8B8F9A] hover:text-[#000000]'
+                    : 'text-[#4B5563] hover:text-[#000000]'
                 }`}
               >
                 Quién es Quién (Flujos)
@@ -583,7 +594,7 @@ export default function Home() {
                 className={`px-5 py-2 rounded-[8px] text-xs font-mono font-bold tracking-wide transition-all duration-[0.12s] cursor-pointer ${
                   activeLibraryTab === 'expertos'
                     ? 'bg-[#0000EE] text-white shadow-xs'
-                    : 'text-[#8B8F9A] hover:text-[#000000]'
+                    : 'text-[#4B5563] hover:text-[#000000]'
                 }`}
               >
                 Expertos
@@ -593,7 +604,7 @@ export default function Home() {
                 className={`px-5 py-2 rounded-[8px] text-xs font-mono font-bold tracking-wide transition-all duration-[0.12s] cursor-pointer ${
                   activeLibraryTab === 'diccionario'
                     ? 'bg-[#0000EE] text-white shadow-xs'
-                    : 'text-[#8B8F9A] hover:text-[#000000]'
+                    : 'text-[#4B5563] hover:text-[#000000]'
                 }`}
               >
                 Diccionario de Pagos v6.0
@@ -614,7 +625,7 @@ export default function Home() {
                       NUEVO v3.0
                     </span>
                     <h3 className="text-3xl font-black mb-2 text-[#000000] tracking-tight">Latam Fintech Dashboard</h3>
-                    <p className="text-[#8B8F9A] max-w-xl mx-auto mb-6 text-sm leading-[1.15]">
+                    <p className="text-[#4B5563] max-w-xl mx-auto mb-6 text-sm leading-[1.15]">
                       Explora el modelo interactivo de 4 partes, datos de iGaming, Remesas y Regulación de 20 países en LATAM.
                     </p>
                   </div>
@@ -633,7 +644,7 @@ export default function Home() {
               
               {/* 6 Cajitas Estructuradas por Modelo de Negocio */}
               <div className="space-y-3">
-                <p className="text-xs font-bold text-[#8B8F9A] uppercase font-mono tracking-wider">
+                <p className="text-xs font-bold text-[#4B5563] uppercase font-mono tracking-wider">
                   Filtra los conceptos por Modelo de Negocio / Vertical:
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
@@ -674,7 +685,7 @@ export default function Home() {
                           <h4 className={`text-sm font-black tracking-tight mb-1 ${isSelected ? 'text-white' : 'text-[#000000]'}`}>
                             {card.label}
                           </h4>
-                          <p className={`text-[11px] leading-relaxed font-medium ${isSelected ? 'text-blue-100' : 'text-[#8B8F9A]'}`}>
+                          <p className={`text-[11px] leading-relaxed font-medium ${isSelected ? 'text-blue-100' : 'text-[#4B5563]'}`}>
                             {card.desc}
                           </p>
                         </div>
@@ -686,7 +697,7 @@ export default function Home() {
 
               {/* Buscador */}
               <div className="relative">
-                <Search className="w-5 h-5 text-[#8B8F9A] absolute left-4 top-3.5" />
+                <Search className="w-5 h-5 text-[#4B5563] absolute left-4 top-3.5" />
                 <input
                   type="text"
                   placeholder="Busca conceptos (ej. contracargo, adquirente, 3DS, tokenización...)"
@@ -708,10 +719,10 @@ export default function Home() {
                     >
                       <div className="flex items-center justify-between">
                         <h5 className="font-bold text-sm tracking-tight text-[#000000]">{item.term}</h5>
-                        <span className="text-[10px] text-[#8B8F9A] font-mono">{isExpanded ? "Cerrar ▲" : "Ver más ▼"}</span>
+                        <span className="text-[10px] text-[#4B5563] font-mono">{isExpanded ? "Cerrar ▲" : "Ver más ▼"}</span>
                       </div>
                       {isExpanded && (
-                        <p className="text-xs text-[#8B8F9A] font-normal leading-relaxed border-t border-[#E5E6EA] pt-3">
+                        <p className="text-xs text-[#4B5563] font-normal leading-relaxed border-t border-[#E5E6EA] pt-3">
                           {item.definition}
                         </p>
                       )}
@@ -724,7 +735,7 @@ export default function Home() {
               <div className="p-4 rounded-[12px] border border-dashed border-[#E5E6EA] bg-[#FFFFFF] flex flex-col sm:flex-row items-center justify-between gap-4">
                 <div className="text-center sm:text-left">
                   <p className="text-xs font-bold text-[#0000EE]">🏪 ¿Encontraste todo lo que buscabas?</p>
-                  <p className="text-[11px] text-[#8B8F9A]">¿Algún concepto de pagos no está en el diccionario o crees que está incorrecto?</p>
+                  <p className="text-[11px] text-[#4B5563]">¿Algún concepto de pagos no está en el diccionario o crees que está incorrecto?</p>
                 </div>
                 <button 
                   onClick={() => suggestContribution('concept')}
@@ -743,7 +754,7 @@ export default function Home() {
 
               {/* Header */}
               <div className="text-center space-y-2 pb-2">
-                <p className="text-sm text-[#8B8F9A] font-medium max-w-lg mx-auto leading-relaxed">
+                <p className="text-sm text-[#4B5563] font-medium max-w-lg mx-auto leading-relaxed">
                   Profesionales con trayectoria real en la industria de pagos. Elige según tu necesidad y conecta directamente.
                 </p>
               </div>
@@ -765,7 +776,7 @@ export default function Home() {
                       />
                       <div className="min-w-0">
                         <h4 className="font-black text-base leading-tight text-[#000000]">{expert.name}</h4>
-                        <p className="text-xs text-[#8B8F9A] font-bold mt-0.5 leading-tight">{expert.title}</p>
+                        <p className="text-xs text-[#4B5563] font-bold mt-0.5 leading-tight">{expert.title}</p>
                         <span className="text-xs text-[#0000EE] font-black mt-1 block">{expert.country}</span>
                       </div>
                     </div>
@@ -778,7 +789,7 @@ export default function Home() {
                     )}
 
                     {/* Bio */}
-                    <p className="text-xs text-[#8B8F9A] font-medium leading-relaxed">{expert.bio}</p>
+                    <p className="text-xs text-[#4B5563] font-medium leading-relaxed">{expert.bio}</p>
 
                     {/* Especialidades */}
                     <div className="flex flex-wrap gap-1.5">
@@ -825,7 +836,7 @@ export default function Home() {
         <div className="max-w-[1296px] mx-auto px-4 sm:px-6">
           <div className="text-center mb-10 space-y-2">
             <h2 className="text-3xl sm:text-4xl font-black tracking-tight text-[#000000]">Comunidad de Debates B2B</h2>
-            <p className="text-[#8B8F9A] text-base font-normal leading-[1.15]">
+            <p className="text-[#4B5563] text-base font-normal leading-[1.15]">
               Pregunta conceptos, debate sobre regulaciones, comparte pasarelas de pago y ayuda a construir el mapa abierto de pagos global.
             </p>
           </div>
@@ -847,7 +858,7 @@ export default function Home() {
                     value={postAuthor}
                     onChange={(e) => setPostAuthor(e.target.value)}
                     placeholder="Ej. Antonio G."
-                    className="w-full px-3 py-2 rounded-[6px] bg-[#FFFFFF] border border-[#E5E6EA] text-[#000000] placeholder:text-[#8B8F9A] focus:border-[#0000EE] focus:outline-none text-xs font-medium"
+                    className="w-full px-3 py-2 rounded-[6px] bg-[#FFFFFF] border border-[#E5E6EA] text-[#000000] placeholder:text-[#6B7280] focus:border-[#0000EE] focus:outline-none text-xs font-medium"
                   />
                 </div>
 
@@ -859,7 +870,7 @@ export default function Home() {
                     onChange={(e) => setPostTitle(e.target.value)}
                     placeholder="Ej. ¿Alguien tiene experiencia integrando PIX Automático?"
                     required
-                    className="w-full px-3 py-2 rounded-[6px] bg-[#FFFFFF] border border-[#E5E6EA] text-[#000000] placeholder:text-[#8B8F9A] focus:border-[#0000EE] focus:outline-none text-xs font-medium"
+                    className="w-full px-3 py-2 rounded-[6px] bg-[#FFFFFF] border border-[#E5E6EA] text-[#000000] placeholder:text-[#6B7280] focus:border-[#0000EE] focus:outline-none text-xs font-medium"
                   />
                 </div>
 
@@ -901,7 +912,7 @@ export default function Home() {
                     placeholder="Escribe aquí los detalles de tu pregunta o aporte técnico..."
                     rows={4}
                     required
-                    className="w-full px-3 py-2 rounded-[6px] bg-[#FFFFFF] border border-[#E5E6EA] text-[#000000] placeholder:text-[#8B8F9A] focus:border-[#0000EE] focus:outline-none text-xs font-medium resize-none"
+                    className="w-full px-3 py-2 rounded-[6px] bg-[#FFFFFF] border border-[#E5E6EA] text-[#000000] placeholder:text-[#6B7280] focus:border-[#0000EE] focus:outline-none text-xs font-medium resize-none"
                   />
                 </div>
 
@@ -937,7 +948,7 @@ export default function Home() {
               {/* Filtros de Ordenamiento y Países */}
               <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E6EA] pb-4">
                 <div className="flex items-center gap-2">
-                  <span className="text-xs text-[#8B8F9A] font-bold">Ordenar por:</span>
+                  <span className="text-xs text-[#4B5563] font-bold">Ordenar por:</span>
                   <div className="flex gap-1 bg-[#E5E6EA] p-1 rounded-[8px]">
                     {['hot', 'new', 'top'].map(sortOption => (
                       <button
@@ -946,7 +957,7 @@ export default function Home() {
                         className={`px-3 py-1 rounded-[6px] text-xs font-bold uppercase transition-all duration-[0.12s] cursor-pointer ${
                           activeSort === sortOption 
                             ? 'bg-[#0000EE] text-white' 
-                            : 'text-[#8B8F9A] hover:text-[#000000]'
+                            : 'text-[#4B5563] hover:text-[#000000]'
                         }`}
                       >
                         {sortOption === 'hot' ? 'Popular' : sortOption === 'new' ? 'Reciente' : 'Top'}
@@ -956,7 +967,7 @@ export default function Home() {
                 </div>
 
                 <div className="flex items-center gap-2">
-                  <span className="text-xs text-[#8B8F9A] font-bold">Filtrar país:</span>
+                  <span className="text-xs text-[#4B5563] font-bold">Filtrar país:</span>
                   <select
                     value={communityCountryFilter}
                     onChange={(e) => setCommunityCountryFilter(e.target.value)}
@@ -996,19 +1007,19 @@ export default function Home() {
                             <div className="flex flex-wrap items-center gap-2">
                               <span className="text-[10px] font-black uppercase font-mono px-2 py-0.5 rounded-[2px] bg-[#E5E6EA] text-[#0000EE]">{post.tag}</span>
                               {post.country && (
-                                <span className="text-xs text-[#8B8F9A] font-bold flex items-center gap-1">
+                                <span className="text-xs text-[#4B5563] font-bold flex items-center gap-1">
                                   📍 {post.country}
                                 </span>
                               )}
-                              <span className="text-xs text-[#8B8F9A] font-medium ml-auto">
+                              <span className="text-xs text-[#4B5563] font-medium ml-auto">
                                 Por <strong className="text-[#000000] font-bold">{post.author}</strong> ({post.authorTitle})
                               </span>
                             </div>
 
                             <h4 className="font-black text-base text-[#000000] tracking-tight hover:text-[#0000EE] transition-colors duration-[0.12s]">{post.title}</h4>
-                            <p className="text-xs text-[#8B8F9A] leading-relaxed font-normal">{post.body}</p>
+                            <p className="text-xs text-[#4B5563] leading-relaxed font-normal">{post.body}</p>
 
-                            <div className="flex items-center justify-between pt-2 text-xs text-[#8B8F9A] font-medium border-t border-[#E5E6EA]">
+                            <div className="flex items-center justify-between pt-2 text-xs text-[#4B5563] font-medium border-t border-[#E5E6EA]">
                               <span>Publicado recientemente</span>
                               <span className="text-[#0000EE] font-bold flex items-center gap-1">
                                 <MessageSquare className="w-3.5 h-3.5" />
@@ -1030,7 +1041,7 @@ export default function Home() {
                               {activeComments.length > 0 ? (
                                 activeComments.map((comment: any) => (
                                   <div key={comment.id} className="p-3.5 rounded-[8px] bg-[#F3F3F4] border border-[#E5E6EA] flex flex-col gap-1.5">
-                                    <div className="flex justify-between items-center text-xs text-[#8B8F9A] font-mono">
+                                    <div className="flex justify-between items-center text-xs text-[#4B5563] font-mono">
                                       <span className="font-bold text-[#000000]">💬 {comment.author}</span>
                                       <span>Hace poco</span>
                                     </div>
@@ -1038,7 +1049,7 @@ export default function Home() {
                                   </div>
                                 ))
                               ) : (
-                                <p className="text-xs text-[#8B8F9A] font-normal italic">No hay comentarios en este hilo. ¡Sé el primero en aportar!</p>
+                                <p className="text-xs text-[#4B5563] font-normal italic">No hay comentarios en este hilo. ¡Sé el primero en aportar!</p>
                               )}
                             </div>
 
@@ -1080,7 +1091,7 @@ export default function Home() {
                   </div>
                   <div className="space-y-1.5 max-w-sm">
                     <h4 className="text-base font-bold text-[#000000] tracking-tight">Comunidad en tiempo real</h4>
-                    <p className="text-xs text-[#8B8F9A] font-normal leading-[1.15]">
+                    <p className="text-xs text-[#4B5563] font-normal leading-[1.15]">
                       Aún no hay discusiones registradas en este filtro. ¡Sé el primero en iniciar un debate técnico utilizando el formulario de la izquierda!
                     </p>
                   </div>
@@ -1098,7 +1109,7 @@ export default function Home() {
           <div className="text-center space-y-3 mb-12 max-w-3xl mx-auto">
             <span className="text-[10px] font-mono text-[#0000EE] font-bold tracking-widest uppercase">Matching de Soluciones · Gratuito</span>
             <h2 className="text-3xl sm:text-4xl font-black tracking-tight text-[#000000]">¿Buscas una solución de pagos?</h2>
-            <p className="text-[#8B8F9A] font-normal max-w-xl mx-auto leading-[1.15]">
+            <p className="text-[#4B5563] font-normal max-w-xl mx-auto leading-[1.15]">
               Cuéntanos tu necesidad y nuestro equipo — con acceso directo a <strong className="text-[#000000]">Toku, Netpay, Broxel y más PSPs</strong> — te conecta con la mejor opción en menos de 48h. Sin intermediarios, sin costo.
             </p>
           </div>
@@ -1107,7 +1118,7 @@ export default function Home() {
             <div className="p-10 rounded-[12px] border border-[#E5E6EA] bg-[#FFFFFF] text-center space-y-4 max-w-xl mx-auto">
               <span className="text-4xl">✅</span>
               <h3 className="font-bold text-xl text-[#000000]">¡Solicitud recibida!</h3>
-              <p className="text-sm text-[#8B8F9A] max-w-sm mx-auto">Nuestro equipo revisará tu caso y te contactará en menos de 48 horas con opciones concretas.</p>
+              <p className="text-sm text-[#4B5563] max-w-sm mx-auto">Nuestro equipo revisará tu caso y te contactará en menos de 48 horas con opciones concretas.</p>
               <button onClick={() => setIntakeSubmitted(false)} className="text-xs text-[#0000EE] hover:underline mt-2 cursor-pointer">Enviar otra solicitud</button>
             </div>
           ) : (
@@ -1115,7 +1126,7 @@ export default function Home() {
 
               {/* Tipo de solución */}
               <div className="space-y-3">
-                <label className="text-sm font-bold text-[#000000] block">¿Qué tipo de solución buscas? <span className="text-[#8B8F9A] font-normal">(selecciona todas las que apliquen)</span></label>
+                <label className="text-sm font-bold text-[#000000] block">¿Qué tipo de solución buscas? <span className="text-[#4B5563] font-normal">(selecciona todas las que apliquen)</span></label>
                 <div className="flex flex-wrap gap-2">
                   {["Gateway de Pagos","Adquirencia / Terminal","KYC / Onboarding B2B","Prevención de Fraude Automatizada","Factoraje","Compliance / Regulatorio","Wallet / Dispersión","Data Analytics para Pagos","BNPL","Open Finance","Bóveda de Tokens Segura","Otro"].map(s => (
                     <button type="button" key={s}
@@ -1130,7 +1141,7 @@ export default function Home() {
               </div>
               {/* Desafíos / Dolores */}
               <div className="space-y-3">
-                <label className="text-sm font-bold text-[#000000] block">¿Cuál es tu desafío principal? <span className="text-[#8B8F9A] font-normal">(selecciona los más críticos)</span></label>
+                <label className="text-sm font-bold text-[#000000] block">¿Cuál es tu desafío principal? <span className="text-[#4B5563] font-normal">(selecciona los más críticos)</span></label>
                 <div className="flex flex-wrap gap-2">
                   {["Prevención de Fraude e Identidad Sintética","Cumplimiento Normativo / Riesgo","Aprobaciones bajas (Falsos positivos)","Orquestación y Analítica de Datos","Costos de Procesamiento","Escalabilidad e Infraestructura"].map(p => (
                     <button type="button" key={p}
@@ -1192,7 +1203,7 @@ export default function Home() {
 
               {/* Descripción libre */}
               <div className="space-y-3">
-                <label className="text-sm font-bold text-[#000000] block">Cuéntanos tu necesidad <span className="text-[#8B8F9A] font-normal">(en tus palabras)</span></label>
+                <label className="text-sm font-bold text-[#000000] block">Cuéntanos tu necesidad <span className="text-[#4B5563] font-normal">(en tus palabras)</span></label>
                 <textarea
                   required
                   rows={4}
@@ -1205,7 +1216,7 @@ export default function Home() {
 
               {/* Contacto */}
               <div className="space-y-3">
-                <label className="text-sm font-bold text-[#000000] block">¿Cómo te contactamos? <span className="text-[#8B8F9A] font-normal">(email o WhatsApp)</span></label>
+                <label className="text-sm font-bold text-[#000000] block">¿Cómo te contactamos? <span className="text-[#4B5563] font-normal">(email o WhatsApp)</span></label>
                 <input
                   required
                   type="text"
@@ -1217,7 +1228,7 @@ export default function Home() {
               </div>
 
               <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
-                <p className="text-[11px] text-[#8B8F9A]">
+                <p className="text-[11px] text-[#4B5563]">
                   🔒 Tu información es confidencial. No compartimos datos sin tu autorización.
                 </p>
                 <Button type="submit" size="lg" disabled={intakeIsSubmitting} className="bg-[#0000EE] hover:bg-[#0000BE] text-white font-bold px-8 rounded-[12px] w-full sm:w-auto transition-colors duration-[0.12s]">
@@ -1245,7 +1256,7 @@ export default function Home() {
             <h2 className="text-3xl sm:text-4xl font-black tracking-tight text-[#000000]">
               ¿Listo para encontrar tu stack ideal?
             </h2>
-            <p className="text-[#8B8F9A] font-normal text-base max-w-xl mx-auto leading-[1.15]">
+            <p className="text-[#4B5563] font-normal text-base max-w-xl mx-auto leading-[1.15]">
               4 preguntas. 1 diagnóstico personalizado en tiempo real. 0 costo.
             </p>
           </div>
@@ -1268,10 +1279,10 @@ export default function Home() {
           <div className="space-y-8 max-w-6xl mx-auto">
             <div className="text-center space-y-2">
               <h4 className="text-sm font-bold uppercase tracking-widest text-[#000000]">Marco Legal y Transparencia</h4>
-              <p className="text-xs text-[#8B8F9A]">Operamos e informamos en estricto cumplimiento con los reguladores financieros de la región.</p>
+              <p className="text-xs text-[#4B5563]">Operamos e informamos en estricto cumplimiento con los reguladores financieros de la región.</p>
             </div>
             
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 text-xs text-[#8B8F9A]">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 text-xs text-[#4B5563]">
               {/* Chile */}
               <div className="space-y-2.5 p-5 rounded-[12px] border border-[#E5E6EA] bg-[#F3F3F4]">
                 <div className="flex items-center gap-2 font-bold text-[#000000] text-sm">
@@ -1348,11 +1359,11 @@ export default function Home() {
               <span className="text-[10px] px-2 py-0.5 rounded-[2px] bg-[#E5E6EA] text-[#000000] font-mono font-bold">2026</span>
             </div>
             
-            <p className="text-xs text-[#8B8F9A] max-w-lg mx-auto leading-[1.15]">
+            <p className="text-xs text-[#4B5563] max-w-lg mx-auto leading-[1.15]">
               Datos curados a partir del Diccionario de Medios de Pago v6.0, normativas de Bancos Centrales globales y reportes públicos del ecosistema fintech.
             </p>
             
-            <div className="text-[10px] text-[#8B8F9A] flex items-center justify-center gap-4 flex-wrap">
+            <div className="text-[10px] text-[#4B5563] flex items-center justify-center gap-4 flex-wrap">
               <span>&copy; 2026 OnlyPayments.</span>
               <span>Directorio informativo y educativo.</span>
               <span>Las marcas comerciales listadas pertenecen a sus respectivos dueños.</span>
