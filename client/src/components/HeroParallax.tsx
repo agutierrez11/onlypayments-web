@@ -7,9 +7,11 @@ import { trackLinkedInClick } from "@/lib/telemetry";
 
 export function HeroParallax({
   onExplore,
+  onLiveMandates,
   onApis,
 }: {
   onExplore: () => void;
+  onLiveMandates?: () => void;
   onApis?: () => void;
 }) {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -52,11 +54,11 @@ export function HeroParallax({
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.12 }}
-          className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-[2px] bg-[#E5E6EA] text-[#0000EE] border border-[#E5E6EA]"
+          className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FFFFFF] text-[#0000EE] border border-[#E5E6EA] shadow-xs"
         >
-          <span className="w-2 h-2 rounded-full bg-[#0000EE]" />
-          <span className="text-[11px] font-bold tracking-widest uppercase font-mono">
-            Infraestructura Financiera Institucional LATAM
+          <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+          <span className="text-[10px] sm:text-[11px] font-bold tracking-widest uppercase font-mono">
+            Cero Costo · Bajo y Alto Riesgo · iGaming, Fintech & E-Commerce LATAM
           </span>
         </motion.div>
         
@@ -65,22 +67,22 @@ export function HeroParallax({
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.12, delay: 0.05 }}
-          className="text-4xl sm:text-6xl lg:text-[72px] font-black tracking-[-0.03em] leading-[1.04] text-[#000000]"
+          className="text-4xl sm:text-6xl lg:text-[68px] font-black tracking-[-0.03em] leading-[1.04] text-[#000000] max-w-5xl mx-auto"
         >
-          El Ecosistema <br />
+          La Forma Inteligente de Encontrar tu{" "}
           <span className="text-[#0000EE]">
-            Desnudo de Pagos
-          </span>
+            Solución de Pagos
+          </span>{" "}
+          en LATAM.
         </motion.h1>
         
         <motion.p 
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.12, delay: 0.1 }}
-          className="text-base sm:text-xl text-[#4B5563] max-w-2xl mx-auto font-normal leading-[1.4]"
+          className="text-base sm:text-xl text-[#4B5563] max-w-3xl mx-auto font-normal leading-[1.45]"
         >
-          Orquesta tu infraestructura técnica. Analiza stacks reales. Simula márgenes.
-          El framework B2B definitivo para dominar los rieles y pasarelas en LATAM.
+          Conectamos comercios de <strong className="text-[#000000] font-semibold">bajo y alto riesgo</strong> (iGaming, Crypto, Forex, SaaS y Retail) con <strong className="text-[#000000] font-semibold">+50 adquirentes, PSPs y rieles locales</strong> (SPEI, Pix, Bre-B, Yape/Plin) a <strong className="text-[#0000EE] font-bold">costo cero</strong> para tu empresa.
         </motion.p>
 
         {/* CTA Buttons */}
@@ -95,15 +97,15 @@ export function HeroParallax({
               onClick={onExplore}
               className="inline-flex items-center justify-center gap-2.5 bg-[#0000EE] hover:bg-[#0000BE] text-white transition-all duration-[0.12s] rounded-[12px] h-12 px-8 text-sm font-bold cursor-pointer shadow-xs"
             >
-              <span>Construir mi Stack</span>
+              <span>Solicitar Matching Gratis</span>
               <ArrowRight className="w-4 h-4 text-white" />
             </button>
             
             <button 
-              onClick={onApis}
+              onClick={onLiveMandates || onApis}
               className="inline-flex items-center justify-center gap-2.5 bg-[#FFFFFF] hover:bg-[#E5E6EA] border border-[#D4D6DC] text-[#000000] transition-all duration-[0.12s] rounded-[12px] h-12 px-8 text-sm font-bold cursor-pointer"
             >
-              <span>Ver Radar y APIs</span>
+              <span>Ver Mandatos en Vivo (iGaming / B2B)</span>
               <Network className="w-4 h-4 text-[#0000EE]" />
             </button>
           </div>
@@ -146,11 +148,11 @@ export function HeroParallax({
         </motion.div>
       </motion.div>
 
-      {/* Structured Bento Grid — Flat White Cards on F3F3F4 */}
+      {/* Structured Bento Grid — 3-Step IceTree LATAM Model (Discovery -> Matching -> Optimisation) */}
       <div className="max-w-[1296px] mx-auto px-4 sm:px-6 mt-12 sm:mt-14 z-20 w-full">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch">
           
-          {/* Card 1: ID & Fraud Check */}
+          {/* Card 1: 01 Discovery & Riesgo */}
           <motion.div 
             style={{ y: yCardLeft }}
             className="h-full p-6 rounded-[12px] bg-[#FFFFFF] border border-[#E5E6EA] hover:border-[#0000EE] flex flex-col justify-between transition-all duration-[0.12s]"
@@ -161,27 +163,31 @@ export function HeroParallax({
                   <Fingerprint className="w-5 h-5 text-[#0000EE]" />
                 </div>
                 <div>
-                  <div className="text-[10px] font-mono text-[#4B5563] uppercase tracking-wider font-bold">Prevención Fraude</div>
-                  <div className="text-sm font-bold text-[#000000]">Liveness & KYC 24/7</div>
+                  <div className="text-[10px] font-mono text-[#4B5563] uppercase tracking-wider font-bold">01 · Discovery</div>
+                  <div className="text-sm font-bold text-[#000000]">Auditoría Bajo & Alto Riesgo</div>
                 </div>
               </div>
               <span className="text-[10px] font-mono px-2 py-0.5 rounded-[2px] bg-emerald-100 text-emerald-800 font-bold">
-                Activo
+                Costo $0
               </span>
             </div>
             
+            <p className="text-xs text-[#4B5563] leading-relaxed mb-3">
+              Evaluamos tu MCC (iGaming, Crypto, Forex, SaaS, Retail), volumen mensual, contracargos y jurisdicciones antes de tocar un contrato.
+            </p>
+
             <div className="space-y-2 pt-3 border-t border-[#E5E6EA]">
               <div className="flex items-center justify-between text-xs font-mono">
-                <span className="text-[#4B5563]">Precisión Biométrica</span>
-                <span className="text-[#000000] font-bold">99.85%</span>
+                <span className="text-[#4B5563]">Alineación Compliance / KYC</span>
+                <span className="text-[#000000] font-bold">Pre-verificado</span>
               </div>
               <div className="h-1.5 w-full bg-[#E5E6EA] rounded-full overflow-hidden">
-                <div className="h-full w-[99.85%] bg-[#0000EE]" />
+                <div className="h-full w-[99%] bg-[#0000EE]" />
               </div>
             </div>
           </motion.div>
 
-          {/* Card 2: The Vault / Tokenization */}
+          {/* Card 2: 02 Matching Neutral */}
           <motion.div 
             style={{ y: yCardCenter }}
             className="h-full p-6 rounded-[12px] bg-[#FFFFFF] border border-[#E5E6EA] hover:border-[#0000EE] flex flex-col justify-between transition-all duration-[0.12s]"
@@ -192,24 +198,28 @@ export function HeroParallax({
                   <ShieldCheck className="w-5 h-5 text-[#0000EE]" />
                 </div>
                 <div>
-                  <div className="text-[10px] font-mono text-[#0000EE] uppercase tracking-wider font-bold">Bóveda PCI-DSS v4.0</div>
-                  <div className="text-sm font-bold text-[#000000]">Tokenización Zero-Knowledge</div>
+                  <div className="text-[10px] font-mono text-[#0000EE] uppercase tracking-wider font-bold">02 · Matching Neutral</div>
+                  <div className="text-sm font-bold text-[#000000]">+50 Partners & Rieles A2A</div>
                 </div>
               </div>
             </div>
 
-            <div className="p-3 bg-[#F3F3F4] rounded-[6px] border border-[#E5E6EA] flex items-center justify-between font-mono text-xs text-[#000000] my-2">
-              <span className="tracking-widest">•••• •••• •••• 4242</span>
-              <span className="text-emerald-700 font-bold text-[10px] bg-emerald-100 px-2 py-0.5 rounded-[2px]">VAULT OK</span>
+            <p className="text-xs text-[#4B5563] leading-relaxed mb-2">
+              Escaneamos adquirentes locales, orquestadores y rieles instantáneos según tu apetito de riesgo, sin empujarte al que más comisión paga.
+            </p>
+
+            <div className="p-3 bg-[#F3F3F4] rounded-[6px] border border-[#E5E6EA] flex items-center justify-between font-mono text-xs text-[#000000] my-1">
+              <span>Pix • SPEI • Bre-B • Yape</span>
+              <span className="text-emerald-700 font-bold text-[10px] bg-emerald-100 px-2 py-0.5 rounded-[2px]">MATCH OK</span>
             </div>
 
             <div className="text-[11px] text-[#4B5563] flex items-center justify-between pt-1">
-              <span>Cifrado AES-256</span>
-              <span className="text-[#000000] font-mono">Token Único Global</span>
+              <span>Pay-ins & Payouts</span>
+              <span className="text-[#000000] font-mono">20 Países LATAM</span>
             </div>
           </motion.div>
 
-          {/* Card 3: Smart Routing Switch */}
+          {/* Card 3: 03 Optimización IC++ */}
           <motion.div 
             style={{ y: yCardRight }}
             className="h-full p-6 rounded-[12px] bg-[#FFFFFF] border border-[#E5E6EA] hover:border-[#0000EE] flex flex-col justify-between transition-all duration-[0.12s]"
@@ -220,21 +230,25 @@ export function HeroParallax({
                   <Database className="w-5 h-5 text-[#0000EE]" />
                 </div>
                 <div>
-                  <div className="text-[10px] font-mono text-[#4B5563] uppercase tracking-wider font-bold">Orquestación</div>
-                  <div className="text-sm font-bold text-[#000000]">Smart Routing A2A</div>
+                  <div className="text-[10px] font-mono text-[#4B5563] uppercase tracking-wider font-bold">03 · Optimización</div>
+                  <div className="text-sm font-bold text-[#000000]">Tarifas IC++ & Aprobación</div>
                 </div>
               </div>
-              <div className="h-2.5 w-2.5 rounded-full bg-[#0000EE]" />
+              <div className="h-2.5 w-2.5 rounded-full bg-emerald-500" />
             </div>
+
+            <p className="text-xs text-[#4B5563] leading-relaxed mb-3">
+              Negociamos directo tasas IC++ (aprovechando topes Banxico DOF Dic 2026) y redundancia multi-adquirente contra rechazos.
+            </p>
 
             <div className="space-y-1.5 pt-3 border-t border-[#E5E6EA]">
               <div className="p-2 bg-[#F3F3F4] rounded-[6px] border border-[#E5E6EA] flex items-center justify-between text-[11px] font-mono">
-                <span className="text-[#000000]">Riel Primario SPEI/Pix</span>
-                <span className="text-emerald-700 font-bold">Latency: 38ms</span>
+                <span className="text-[#000000]">Riel Primario (IC++ / A2A)</span>
+                <span className="text-emerald-700 font-bold">Best Rate</span>
               </div>
-              <div className="p-2 bg-[#F3F3F4] rounded-[6px] border border-[#E5E6EA] flex items-center justify-between text-[11px] font-mono opacity-60">
+              <div className="p-2 bg-[#F3F3F4] rounded-[6px] border border-[#E5E6EA] flex items-center justify-between text-[11px] font-mono opacity-75">
                 <span className="text-[#4B5563]">Fallback Adquirente B</span>
-                <span className="text-amber-700 font-bold">Standby</span>
+                <span className="text-amber-700 font-bold">Standby 3DS2</span>
               </div>
             </div>
           </motion.div>

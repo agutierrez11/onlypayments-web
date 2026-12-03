@@ -49,8 +49,9 @@ import { EcosystemDirectory } from "@/components/EcosystemDirectory";
 import { EcosystemFlows } from "@/components/EcosystemFlows";
 import { AssessmentQuiz } from "@/components/AssessmentQuiz";
 import { LazySection } from "@/components/LazySection";
+import { LiveRequirementsLatam } from "@/components/LiveRequirementsLatam";
 import { SEO } from "@/components/SEO";
-import { trackEngagement } from "@/lib/telemetry";
+import { trackEngagement, trackLeadCapture } from "@/lib/telemetry";
 
 const FintechGlobe = lazy(() => import("@/components/FintechGlobe"));
 const LatamFintechGISRadar = lazy(() => import("@/components/LatamFintechGISRadar"));
@@ -174,10 +175,19 @@ export default function Home() {
   const handleIntakeSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setIntakeIsSubmitting(true);
+    trackLeadCapture({
+      businessName: intakeCompanyType || "Lead Intake OnlyPayments",
+      contactEmail: intakeContact,
+      country: intakeMarkets.join(", ") || "No especificado",
+      volume: intakeVolume || "No especificado",
+      vertical: intakeService.join(", ") || "Consultoría / Matching",
+      recommendedGateway: intakeDescription.slice(0, 180) || "Revisión manual",
+      score: "Intake Directo",
+    });
     setTimeout(() => {
       setIntakeIsSubmitting(false);
       setIntakeSubmitted(true);
-    }, 1500);
+    }, 600);
   };
 
   // Referencias a elementos para scroll
@@ -386,22 +396,19 @@ export default function Home() {
 
           <div className="flex items-center gap-3 xl:gap-4">
             <div className="hidden lg:flex items-center gap-3.5 xl:gap-5 whitespace-nowrap">
-              <button onClick={() => scrollToSection('telemetria-section')} className="text-[13px] xl:text-sm font-extrabold text-[#0000EE] hover:text-[#0000BE] transition-colors duration-[0.12s] cursor-pointer flex items-center gap-1.5 bg-[#F3F3F4] px-2.5 py-1 rounded-[8px] border border-[#E5E6EA]">
+              <button onClick={() => scrollToSection('live-requirements')} className="text-[13px] xl:text-sm font-extrabold text-[#0000EE] hover:text-[#0000BE] transition-colors duration-[0.12s] cursor-pointer flex items-center gap-1.5 bg-[#F3F3F4] px-2.5 py-1 rounded-[8px] border border-[#E5E6EA]">
                 <Zap className="w-3.5 h-3.5 text-[#0000EE] fill-[#0000EE] shrink-0" />
-                <span>Simulador</span>
+                <span>Mandatos</span>
                 <span className="text-[9px] font-mono font-bold px-1.5 py-0.5 rounded-[3px] bg-[#0000EE] text-white leading-none">LIVE</span>
+              </button>
+              <button onClick={() => scrollToSection('telemetria-section')} className="text-[13px] xl:text-sm font-bold text-[#000000] hover:text-[#0000EE] transition-colors duration-[0.12s] cursor-pointer">
+                Simulador
               </button>
               <button onClick={() => scrollToSection('explorador')} className="text-[13px] xl:text-sm font-bold text-[#000000] hover:text-[#0000EE] transition-colors duration-[0.12s] cursor-pointer">
                 Explorador
               </button>
               <button onClick={() => scrollToSection('biblioteca')} className="text-[13px] xl:text-sm font-bold text-[#000000] hover:text-[#0000EE] transition-colors duration-[0.12s] cursor-pointer">
                 Expertos
-              </button>
-              <button onClick={() => scrollToSection('comunidad')} className="text-[13px] xl:text-sm font-bold text-[#000000] hover:text-[#0000EE] transition-colors duration-[0.12s] cursor-pointer">
-                Comunidad
-              </button>
-              <button onClick={() => navigate('/remesas')} className="text-[13px] xl:text-sm font-bold text-[#000000] hover:text-[#0000EE] transition-colors duration-[0.12s] cursor-pointer">
-                Remesas
               </button>
               <button onClick={() => navigate('/hardware-pos')} className="text-[13px] xl:text-sm font-extrabold text-[#0000EE] hover:text-[#0000BE] transition-colors duration-[0.12s] cursor-pointer flex items-center gap-1.5">
                 <span>SmartPOS</span>
@@ -443,14 +450,21 @@ export default function Home() {
         {mobileMenuOpen && (
           <div className="lg:hidden bg-[#FFFFFF] border-b border-[#E5E6EA] px-4 py-4 space-y-2 text-[#000000]">
             <button 
-              onClick={() => scrollToSection('telemetria-section')} 
+              onClick={() => scrollToSection('live-requirements')} 
               className="w-full text-left px-3 py-2 text-sm font-extrabold text-[#0000EE] bg-[#F3F3F4] hover:bg-[#E5E6EA]/70 rounded-[8px] flex items-center justify-between"
             >
               <span className="flex items-center gap-2">
                 <Zap className="w-4 h-4 text-[#0000EE] fill-[#0000EE]" />
-                <span>Simulador & Telemetría</span>
+                <span>Mandatos en Vivo (iGaming / B2B)</span>
                 <span className="text-[9px] font-mono px-1.5 py-0.5 rounded-[3px] bg-[#0000EE] text-white">LIVE</span>
               </span>
+              <span className="text-xs text-[#0000EE] font-mono">→</span>
+            </button>
+            <button 
+              onClick={() => scrollToSection('telemetria-section')} 
+              className="w-full text-left px-3 py-2 text-sm font-medium text-[#000000] hover:bg-[#F3F3F4] rounded-[8px] flex items-center justify-between"
+            >
+              <span>Simulador & Telemetría</span>
               <span className="text-xs text-[#0000EE] font-mono">→</span>
             </button>
             <button 
@@ -521,9 +535,30 @@ export default function Home() {
 
       <HeroParallax 
         onExplore={() => {
-          document.getElementById('matcher-section')?.scrollIntoView({ behavior: 'smooth' })
+          scrollToSection('matcher-section');
+        }}
+        onLiveMandates={() => {
+          scrollToSection('live-requirements');
         }}
         onApis={() => navigate('/latam-dashboard')}
+      />
+
+      {/* LIVE REQUIREMENTS & PLAYBOOKS ESTILO ICETREE LATAM (iGaming, High-Risk, IC++ MX) */}
+      <LiveRequirementsLatam
+        onSelectMandate={(summary) => {
+          setIntakeDescription(summary);
+          scrollToSection('matcher-section');
+        }}
+        onOpenPlaybook={(target) => {
+          if (target === 'latam') {
+            navigate('/latam-dashboard');
+          } else if (target === 'ecosistema') {
+            setActiveLibraryTab('ecosistema');
+            scrollToSection('biblioteca');
+          } else {
+            scrollToSection('matcher-section');
+          }
+        }}
       />
 
       {/* SECCIÓN PROMINENTE 1: TELEMETRÍA Y SIMULADOR MULTIEJE DE COSTOS (Skill: livecharts2-data-viz) */}
@@ -1109,8 +1144,8 @@ export default function Home() {
           <div className="text-center space-y-3 mb-12 max-w-3xl mx-auto">
             <span className="text-[10px] font-mono text-[#0000EE] font-bold tracking-widest uppercase">Matching de Soluciones · Gratuito</span>
             <h2 className="text-3xl sm:text-4xl font-black tracking-tight text-[#000000]">¿Buscas una solución de pagos?</h2>
-            <p className="text-[#4B5563] font-normal max-w-xl mx-auto leading-[1.15]">
-              Cuéntanos tu necesidad y nuestro equipo — con acceso directo a <strong className="text-[#000000]">Toku, Netpay, Broxel y más PSPs</strong> — te conecta con la mejor opción en menos de 48h. Sin intermediarios, sin costo.
+            <p className="text-[#4B5563] font-normal max-w-xl mx-auto leading-[1.35]">
+              Cuéntanos tu caso (bajo o alto riesgo) y te conectamos con <strong className="text-[#000000]">+50 adquirentes, PSPs y rieles A2A</strong> en menos de 48h. Sin compromisos, <strong className="text-[#0000EE]">costo $0 para tu comercio</strong>.
             </p>
           </div>
 
@@ -1181,7 +1216,7 @@ export default function Home() {
                     className="w-full px-3.5 py-2.5 rounded-[6px] bg-[#FFFFFF] border border-[#E5E6EA] text-sm text-[#000000] focus:border-[#0000EE] focus:outline-none"
                   >
                     <option value="">Selecciona...</option>
-                    {["SaaS","eCommerce","Marketplace","Fintech / Startup","Empresa tradicional","Institución financiera","Otro"].map(t => (
+                    {["iGaming / Apuestas","Forex / Trading","Crypto / Exchange","SaaS","eCommerce","Marketplace","Fintech / Lending","Empresa tradicional","Institución financiera","Otro"].map(t => (
                       <option key={t} value={t}>{t}</option>
                     ))}
                   </select>
