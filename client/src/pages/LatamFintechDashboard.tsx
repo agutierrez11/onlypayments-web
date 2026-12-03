@@ -222,32 +222,78 @@ export default function LatamFintechDashboard() {
 
           {activeTab === "openfinance" && (
             <motion.div key="openfinance" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }} transition={{ duration: 0.3 }} className="p-6 md:p-8 max-w-[1200px] mx-auto text-slate-900">
-               <div className="mb-8">
-                <Badge variant="outline" className="mb-3 border-emerald-300 text-emerald-800 bg-emerald-100 font-bold"><Network className="w-3.5 h-3.5 mr-2 text-emerald-700"/> Open Finance & Regulador</Badge>
-                <h2 className="text-3xl md:text-4xl font-black mb-2 text-slate-900">Regulación Fintech & Sandboxes</h2>
+              <div className="mb-8">
+                <Badge variant="outline" className="mb-3 border-emerald-300 text-emerald-800 bg-emerald-100 font-bold"><Network className="w-3.5 h-3.5 mr-2 text-emerald-700"/> Open Finance, Regulador & APIs</Badge>
+                <h2 className="text-3xl md:text-4xl font-black mb-2 text-slate-900">Regulación Fintech & APIs de Bancos Centrales</h2>
+                <p className="text-xs text-slate-500 font-mono mt-1">Actualizado a diciembre 2026 (México hasta Argentina) — Marcos normativos, rieles instantáneos y endpoints oficiales.</p>
               </div>
               
-              <div className="overflow-x-auto rounded-2xl border border-slate-200 shadow-sm bg-white">
-                <table className="w-full text-xs text-left border-collapse min-w-[700px]">
+              <div className="overflow-x-auto rounded-2xl border border-slate-200 shadow-sm bg-white mb-10">
+                <table className="w-full text-xs text-left border-collapse min-w-[820px]">
                   <thead>
                     <tr className="border-b border-slate-200 bg-slate-100 text-slate-700 font-mono text-[11px] uppercase tracking-wider">
                       <th className="py-3.5 font-bold px-5">País</th>
                       <th className="py-3.5 font-bold px-5">Open Finance</th>
                       <th className="py-3.5 font-bold px-5">Regulación / Ley</th>
-                      <th className="py-3.5 font-bold px-5">Crypto</th>
+                      <th className="py-3.5 font-bold px-5">Pagos Instantáneos</th>
+                      <th className="py-3.5 font-bold px-5">Crypto / PSAV</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
                     {Object.entries(fintechHubData.regulacion_fintech).map(([pais, data]: [string, any]) => (
-                      <tr key={pais} className="hover:bg-slate-50 transition-colors">
-                        <td className="py-3.5 px-5 font-black text-slate-900 capitalize">{pais}</td>
+                      <tr key={pais} className="hover:bg-slate-50 transition-colors align-top">
+                        <td className="py-3.5 px-5 font-black text-slate-900 capitalize whitespace-nowrap">{pais.replace('_', ' ')}</td>
                         <td className="py-3.5 px-5 text-slate-700 font-medium">{data.open_finance}</td>
-                        <td className="py-3.5 px-5 text-slate-700 font-medium">{data.ley_fintech}</td>
+                        <td className="py-3.5 px-5 text-slate-800 font-semibold">{data.ley || data.ley_fintech}</td>
+                        <td className="py-3.5 px-5 text-cyan-800 font-medium">{data.pagos_instantaneos}</td>
                         <td className="py-3.5 px-5 text-slate-700 font-medium">{data.crypto}</td>
                       </tr>
                     ))}
                   </tbody>
                 </table>
+              </div>
+
+              <div className="mb-5">
+                <Badge variant="outline" className="mb-2 border-cyan-300 text-cyan-800 bg-cyan-100 font-bold font-mono text-[11px]">
+                  Endpoints Oficiales · México → Argentina
+                </Badge>
+                <h3 className="text-2xl font-black text-slate-900">APIs Públicas y Datos Abiertos de Bancos Centrales</h3>
+                <p className="text-xs text-slate-600 font-medium mt-1">
+                  Protocolos, requisitos de autenticación y endpoints para consultar tipos de cambio oficiales, tasas de referencia y estadísticas de pago.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                {(fintechHubData as any).bancos_centrales_apis?.map((api: any) => (
+                  <Card key={api.codigo} className="bg-white border border-slate-200 p-4 rounded-2xl shadow-xs hover:border-cyan-400 transition-all flex flex-col justify-between">
+                    <div className="space-y-2.5">
+                      <div className="flex items-start justify-between gap-2">
+                        <div>
+                          <span className="text-[10px] font-mono font-bold text-cyan-700 uppercase">{api.codigo} · {api.pais}</span>
+                          <h4 className="text-sm font-black text-slate-900 leading-tight">{api.banco}</h4>
+                        </div>
+                        <Badge variant="outline" className="text-[10px] font-mono font-bold bg-slate-50 border-slate-300 text-slate-800 shrink-0">
+                          {api.protocolo}
+                        </Badge>
+                      </div>
+
+                      <div className="text-[11px] font-semibold text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-lg px-2.5 py-1 inline-block">
+                        Auth: {api.auth}
+                      </div>
+
+                      <p className="text-xs text-slate-600 font-medium leading-relaxed">
+                        {api.datos}
+                      </p>
+                    </div>
+
+                    <div className="mt-3 pt-2.5 border-t border-slate-100">
+                      <div className="text-[10px] font-mono text-slate-500 uppercase font-bold mb-1">Base URL / Servicio</div>
+                      <code className="block text-[11px] font-mono bg-slate-100 text-slate-900 px-2.5 py-1.5 rounded-lg break-all border border-slate-200">
+                        {api.endpoint}
+                      </code>
+                    </div>
+                  </Card>
+                ))}
               </div>
             </motion.div>
           )}

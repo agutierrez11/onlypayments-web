@@ -503,20 +503,20 @@
       "pagos_instantaneos": "Sin equivalente Pix consolidado"
     },
     "argentina": {
-      "ley": "Transferencias 3.0 BCRA",
+      "ley": "Decreto 353/2025 (SFA) + Transferencias 3.0 BCRA + RG CNV 1172 (PSAV)",
       "regulador": "BCRA + CNV",
-      "open_finance": "🔄 Impulsado por mercado",
+      "open_finance": "🔄 Decreto 353/2025 creó el SFA bajo el BCRA (reglamentación técnica en mesas de trabajo).",
       "sandbox": "En evaluación",
-      "crypto": "En evolución",
-      "pagos_instantaneos": "Transferencias 3.0"
+      "crypto": "✅ Registro PSAV obligatorio ante CNV (RG 1172 / estándares GAFI y tokenización).",
+      "pagos_instantaneos": "Transferencias 3.0 (+70% YoY) + scoring antifraude obligatorio PSP"
     },
     "peru": {
-      "ley": "Ley 31814 (IA) + DS 115-2025",
-      "regulador": "SBS",
-      "open_finance": "📋 En planificación",
+      "ley": "Reglamento Interoperabilidad BCRP + Ley 31814 (IA) + DS 115-2025",
+      "regulador": "BCRP + SBS",
+      "open_finance": "📋 Hoja de ruta SBS en prepublicación (inclusión y crédito).",
       "sandbox": "En planificación",
-      "crypto": "Regulado indirectamente (Ley IA alto riesgo)",
-      "pagos_instantaneos": "En desarrollo"
+      "crypto": "Regulado indirectamente (compliance UIF / Ley IA)",
+      "pagos_instantaneos": "Yape/Plin (+271M tx/mes, SLA >=99%) + Proyecto TAPP (iniciación BCRP)"
     },
     "ecuador": {
       "ley": "Ley Orgánica Fintech (diciembre 2022) + Res. JPRM-2024-029-M",
@@ -550,9 +550,9 @@
       "regulador": "ASFI + BCB",
       "open_finance": "📋 No existe marco específico",
       "sandbox": "✅ Entorno Controlado de Pruebas (sandbox) operativo",
-      "crypto": "✅ Permitido desde junio 2024. BCB publica tabla de precios USDT/BTC/ETH. Banco Bisa ofrece custodia USDT (límite 10,000 USDT/día).",
+      "crypto": "✅ Permitido; apertura a stablecoins en operaciones comerciales/públicas y custodia bancaria.",
       "pagos_instantaneos": "SNP (Sistema Nacional de Pagos) — QR, mobile banking",
-      "observacion": "ASFI incorporó tratamiento contable de activos virtuales (Circular 901/2025). UIF Res. 58/2024 designó PSAVs (suspendida). Plazo adaptación: 30 junio 2026"
+      "observacion": "ASFI incorporó tratamiento contable de activos virtuales y flexibilizó uso de stablecoins ante restricciones de divisas."
     },
     "panama": {
       "ley": "Anteproyecto Ley N° 314 (enero 2026) — Ley Marco Integral de Tecnologías Financieras",
@@ -564,13 +564,13 @@
       "observacion": "Salió de lista de alto riesgo UE (julio 2025). 3 categorías: PSP, VASP, EMI. SBP Rule 1-2026: AML/CFT reforzado"
     },
     "costa_rica": {
-      "ley": "Sin ley fintech específica",
-      "regulador": "SUGEF (Superintendencia General de Entidades Financieras)",
-      "open_finance": "📋 No existe marco específico",
+      "ley": "Reglamento Sistema de Pagos BCCR (SINPE) + normativa AML/PSAV",
+      "regulador": "BCCR + SUGEF",
+      "open_finance": "📋 Enfoque sectorial; sin ley Open Finance específica",
       "sandbox": "❌ No existe",
-      "crypto": "Sin regulación específica",
-      "pagos_instantaneos": "En desarrollo de mercado",
-      "observacion": "SUGEF enfoque no intrusivo. Fintechs operan bajo marco financiero tradicional o como auxiliares"
+      "crypto": "🔄 Proyectos de marco fiscal/regulatorio para PSAV en discusión AML/KYC",
+      "pagos_instantaneos": "SINPE Móvil (interoperabilidad inmediata BCCR)",
+      "observacion": "Fuerte control AML/KYC en billeteras electrónicas y emisores de medios de pago por BCCR/SUGEF."
     },
     "guatemala": {
       "ley": "Sin ley fintech específica. Bill 6538 (mayo 2025) propone Ley de Criptomonedas",
@@ -628,9 +628,9 @@
     }
   },
   "gaming_igaming": {
-    "mercado_total_latam_2026": ".3B GGR (+38% YoY, proyección H2H Gaming / Vixio)",
-    "mercado_global_2026": " GGR",
-    "regulado_vs_gris_latam": "52% regulado (.8B) / 48% en transición/gris (.5B)",
+    "mercado_total_latam_2026": "$5.3B USD GGR (+38% YoY, proyección H2H Gaming / Vixio)",
+    "mercado_global_2026": "52% regulado vs. 48% gris en transición",
+    "regulado_vs_gris_latam": "52% regulado ($2.8B) / 48% en transición/gris ($2.5B)",
     "por_pais": {
       "brasil": {
         "estado": "✅ Regulado Federal",
@@ -843,14 +843,14 @@
       "fintechs": "800+"
     },
     "chile": {
-      "estado": "🔄 Implementación por fases",
-      "vigencia": "Junio 2026"
+      "estado": "🔄 CMF NCG N° 569 (Anexo Técnico N° 3)",
+      "vigencia": "Julio 2027"
     },
     "argentina": {
-      "estado": "🔄 Impulsado por mercado"
+      "estado": "🔄 Decreto 353/2025 (SFA creado; reglamentación BCRA pendiente)"
     },
     "peru": {
-      "estado": "📋 Planificación"
+      "estado": "📋 Hoja de ruta SBS en prepublicación"
     },
     "ecuador": {
       "estado": "📋 En desarrollo (SIP como precursor)"
@@ -1022,5 +1022,160 @@
       "q3_2027": "Centroamérica: Guatemala, Honduras, El Salvador (remesas masivas). Panamá Ley 314.",
       "q4_2027": "Cono Sur: Uruguay (BCU VASP), Paraguay (Ley Pagos), Bolivia (sandbox ASFI)"
     }
-  }
+  },
+  "bancos_centrales_apis": [
+    {
+      "pais": "México",
+      "codigo": "MX",
+      "banco": "Banxico (SIE API v1)",
+      "protocolo": "REST / JSON",
+      "auth": "Token gratis (Header Bmx-Token)",
+      "endpoint": "https://www.banxico.org.mx/SieAPIRest/service/v1/",
+      "datos": "Tipo de cambio FIX, TIIE, reservas y series económicas (hasta 80 req/min)"
+    },
+    {
+      "pais": "Guatemala",
+      "codigo": "GT",
+      "banco": "Banguat (TipoCambio WebService)",
+      "protocolo": "SOAP 1.1 / XML",
+      "auth": "Abierta (sin token)",
+      "endpoint": "TipoCambio.asmx (banguat.gob.gt)",
+      "datos": "Tipo de cambio de referencia diario (TipoCambioDia / TipoCambioRango)"
+    },
+    {
+      "pais": "Honduras",
+      "codigo": "HN",
+      "banco": "BCH (Web-API Portal)",
+      "protocolo": "REST / JSON / XML",
+      "auth": "API Key gratis (Azure APIM)",
+      "endpoint": "https://bchapi-am.developer.azure-api.net",
+      "datos": "+10,000 series financieras y tipo de cambio HNL/USD vía GET"
+    },
+    {
+      "pais": "El Salvador",
+      "codigo": "SV",
+      "banco": "BCR (Portal Estadístico)",
+      "protocolo": "Descarga Web (Sin API REST)",
+      "auth": "Acceso público",
+      "endpoint": "https://www.bcr.gob.sv",
+      "datos": "Reportes Transfer365, remesas familiares e indicadores monetarios"
+    },
+    {
+      "pais": "Nicaragua",
+      "codigo": "NI",
+      "banco": "BCN (Base Estadística / TC)",
+      "protocolo": "Web Service / Tablas",
+      "auth": "Acceso público",
+      "endpoint": "https://www.bcn.gob.ni",
+      "datos": "Tipo de cambio oficial diario NIO/USD y estadísticas monetarias"
+    },
+    {
+      "pais": "Costa Rica",
+      "codigo": "CR",
+      "banco": "BCCR (SDDE / Indicadores)",
+      "protocolo": "REST JSON + SOAP XML",
+      "auth": "Token gratuito de suscripción",
+      "endpoint": "wsindicadoreseconomicos.asmx / SDDE (bccr.fi.cr)",
+      "datos": "Tipo de cambio CRC/USD, Tasa Básica Pasiva e indicadores SINPE"
+    },
+    {
+      "pais": "Panamá",
+      "codigo": "PA",
+      "banco": "SBP (Datos Abiertos Panamá)",
+      "protocolo": "API Docs / CSV / XLSX",
+      "auth": "Abierta (datosabiertos.gob.pa)",
+      "endpoint": "https://www.datosabiertos.gob.pa",
+      "datos": "Balance del Centro Bancario Internacional, tasas y entidades autorizadas"
+    },
+    {
+      "pais": "Rep. Dominicana",
+      "codigo": "DO",
+      "banco": "BCRD (Datos Abiertos / OGTIC)",
+      "protocolo": "CSV / JSON vía OGTIC",
+      "auth": "Abierta",
+      "endpoint": "bancentral.gov.do / datos.gob.do",
+      "datos": "Tasa de referencia DOP/USD y series históricas SIPARD"
+    },
+    {
+      "pais": "Colombia",
+      "codigo": "CO",
+      "banco": "Banco de la República (Datos Abiertos)",
+      "protocolo": "REST / SDMX (JSON/XML)",
+      "auth": "Abierta (datos.gov.co)",
+      "endpoint": "https://www.datos.gov.co / totoro.banrep.gov.co",
+      "datos": "TRM oficial, tasas de intervención y catálogos SDMX"
+    },
+    {
+      "pais": "Ecuador",
+      "codigo": "EC",
+      "banco": "BCE (Datos Abiertos Gob.ec)",
+      "protocolo": "REST / JSON / CSV",
+      "auth": "Abierta",
+      "endpoint": "https://www.datosabiertos.gob.ec",
+      "datos": "Tasas de interés referenciales BCE y reportes del sistema SIP"
+    },
+    {
+      "pais": "Perú",
+      "codigo": "PE",
+      "banco": "BCRP (BCRPData API)",
+      "protocolo": "REST GET (JSON/CSV/XML)",
+      "auth": "Abierta (sin token)",
+      "endpoint": "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/",
+      "datos": "Tipo de cambio PEN/USD, tasas y estadísticas de interoperabilidad"
+    },
+    {
+      "pais": "Bolivia",
+      "codigo": "BO",
+      "banco": "BCB (Open BCB / Datos)",
+      "protocolo": "REST / JSON (Swagger)",
+      "auth": "Abierta / Portales oficiales",
+      "endpoint": "https://www.bcb.gob.bo",
+      "datos": "Interoperabilidad QR, tipo de cambio oficial, UFV y tabla referencial cripto"
+    },
+    {
+      "pais": "Brasil",
+      "codigo": "BR",
+      "banco": "BCB (Olinda / Dados Abertos)",
+      "protocolo": "OData REST / JSON",
+      "auth": "Abierta (sin token)",
+      "endpoint": "https://olinda.bcb.gov.br/olinda/servico/",
+      "datos": "Cotizaciones PTAX, Selic, estadísticas Pix y métricas Open Finance"
+    },
+    {
+      "pais": "Paraguay",
+      "codigo": "PY",
+      "banco": "BCP (Portal Datos Abiertos)",
+      "protocolo": "REST / JSON / Web",
+      "auth": "Abierta",
+      "endpoint": "https://www.bcp.gov.py",
+      "datos": "Referencia cambiaria PYG/USD y series del Sistema Nacional de Pagos"
+    },
+    {
+      "pais": "Chile",
+      "codigo": "CL",
+      "banco": "Banco Central de Chile (BDE)",
+      "protocolo": "REST / SOAP (JSON)",
+      "auth": "Token gratis por registro",
+      "endpoint": "https://si3.bcentral.cl/SieteRestWS/SieteRestWS.ashx",
+      "datos": "UF, dólar observado, TPM y series estadísticas (GetSeries)"
+    },
+    {
+      "pais": "Uruguay",
+      "codigo": "UY",
+      "banco": "BCU (Cotizaciones WebService)",
+      "protocolo": "SOAP / XML (+ wrappers JSON)",
+      "auth": "Abierta (WSDL)",
+      "endpoint": "https://cotizaciones.bcu.gub.uy/wscotizaciones/servlet/awsbcucotizaciones?wsdl",
+      "datos": "Cotizaciones diarias, UI/UR y cierres cambiarios oficiales"
+    },
+    {
+      "pais": "Argentina",
+      "codigo": "AR",
+      "banco": "BCRA (Estadísticas API v3/v4)",
+      "protocolo": "REST / JSON",
+      "auth": "Abierta (sin token, máx. 100 req/s)",
+      "endpoint": "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias",
+      "datos": "Variables monetarias, reservas, dólar oficial y estadísticas cambiarias (v1.0)"
+    }
+  ]
 }
